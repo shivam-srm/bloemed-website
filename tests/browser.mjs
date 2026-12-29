@@ -1,0 +1,101 @@
+// Install playwright-core and set CHROME_PATH to a Chrome or Chromium executable.
+import { chromium } from 'playwright-core'
+import { strict as assert } from 'node:assert'
+import { readdirSync, mkdirSync } from 'node:fs'
+
+const base = process.env.TEST_ORIGIN || 'http://127.0.0.1:4173'
+const browser = await chromium.launch({executablePath: process.env.CHROME_PATH})
+const errors = []
+mkdirSync('screenshots', {recursive:true})
+try {
+  for (const width of [1440,390,1024,768,320]) {
+    const page = await browser.newPage({viewport:{width,height:width===390?844:960}})
+    page.setDefaultTimeout(6000)
+    page.on('pageerror', err => errors.push(err.message))
+    page.on('response', res => {
+      if (res.url().startsWith(base) && res.status() >= 400) errors.push(res.url())
+    })
+    let submissions = 0
+    await page.route('https://formspree.io/**', async route => {
+      const req = route.request()
+      const headers = { 'Access-Control-Allow-Origin':'*' }
+      if (req.method() !== 'POST') return route.fulfill({headers,status:204})
+      submissions++
+      await route.fulfill({headers,status:submissions===1?422:200,json:{ok:submissions!==1}})
+    })
+    await page.route('https://maps.google.com/**', route => route.fulfill({body:'Map'}))
+    const el = selector => page.locator(selector).first()
+    const click = selector => el(selector).click()
+    const visit = async path => {
+      await page.goto(base+'/'+path)
+      await page.evaluate(() => document.fonts.ready)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+      assert(overflow <= 1, path+' overflows by '+overflow+' at '+width)
+    }
+    for (const file of readdirSync('.').filter(name => name.endsWith('.html') && !name.startsWith('preview_') && name !== 'home.html')) {
+      await visit(file)
+      if (file==='index.html') {
+        await page.waitForTimeout(450)
+        assert(await el('.hero-art').evaluate(img=>img.naturalWidth>0))
+        assert.equal(await el('.copy h1').evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight))),2)
+        await page.screenshot({path:'screenshots/home-'+width+'.jpg',quality:85})
+      }
+    }
+    console.log('Layouts passed at',width)
+    if (![1440,390].includes(width)) { await page.close(); continue }
+    await visit('index.html')
+    await click('[data-slide="1"]')
+    assert.match(await el('.slide:visible h1').innerText(),/research/)
+    await click('[data-slide="-1"]')
+    await click('[data-rail="1"]')
+    await page.waitForFunction(()=>document.querySelector('.rail').scrollLeft>10)
+    if (width<1021) await click('.mobile')
+    await click('nav summary')
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('nav details[open]').count(),0)
+    await click('nav summary')
+    await click('nav a[href="about.html"]')
+    await page.waitForURL('**/about.html')
+    await click('[data-search]')
+    await el('dialog input').fill('Ceftriaxone')
+    await page.keyboard.press('Enter')
+    await page.waitForURL('**/products.html?q=Ceftriaxone')
+    assert.equal(await page.locator('.product:visible').count(),2)
+    await el('.filters select').selectOption('urology')
+    assert(await el('.empty').isVisible())
+    await click('.reset')
+    await el('.filters select').selectOption('respiratory')
+    assert.equal(await page.locator('.product:visible').count(),9)
+    await click('.product:visible summary')
+    await page.screenshot({path:'screenshots/catalogue-'+width+'.jpg',quality:85})
+    await click('.product:visible .text-link')
+    await page.waitForURL('**/contact.html?product=*')
+    assert.match(await el('[name=subject]').inputValue(),/24 FM/)
+    const fill = async () => {
+      await el('[name=name]').fill('Browser Test')
+      await el('[name=email]').fill('browser@example.invalid')
+    }
+    await click('.panel button')
+    assert.equal(submissions,0)
+    await fill()
+    await el('textarea').fill('Test')
+    await click('.panel button')
+    await page.getByText(/confirm delivery/).waitFor()
+    assert.equal(await el('textarea').inputValue(),'Test')
+    await click('.panel button')
+    await page.getByText(/message has been sent/).waitFor()
+    await visit('careers.html')
+    await fill()
+    await el('[name=phone]').fill('0000000000')
+    await el('[name=position]').selectOption('Other')
+    await el('[name=resume]').setInputFiles({name:'sample.pdf',mimeType:'application/pdf',buffer:Buffer.from('mock')})
+    await click('.panel button')
+    await page.getByText(/application has been sent/).waitFor()
+    assert.equal(submissions,3)
+    console.log('Interactions passed at',width)
+    await page.close()
+  }
+  assert.deepEqual(errors,[])
+} finally {
+  await browser.close()
+}

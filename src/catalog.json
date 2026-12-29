@@ -1,0 +1,465 @@
+{
+  "categories": {
+    "antiInfective": "Anti-infectives",
+    "bonehealth": "Bone health",
+    "dermatology": "Dermatology",
+    "diabetology": "Diabetology & cardiology",
+    "gynaecology": "Gynaecology",
+    "gastroenterology": "Gastroenterology",
+    "hematology": "Hematology",
+    "hepatology": "Hepatology",
+    "paediatrics": "Paediatrics",
+    "painfever": "Pain & fever",
+    "respiratory": "Respiratory",
+    "urology": "Urology"
+  },
+  "products": [
+    {
+      "slug": "antiInfective",
+      "name": "Cefutrex-CV",
+      "img": "image/MedPics/Cefutrex.png",
+      "info": [
+        "Cefuroxime 500 mg + Clavulanic acid 125 mg Tablets"
+      ]
+    },
+    {
+      "slug": "antiInfective",
+      "name": "Safetime",
+      "img": "image/MedPics/Safetime.png",
+      "info": [
+        "Ceftriaxone 250 mg Injection",
+        "Ceftriaxone 500 mg Injection",
+        "Ceftriaxone 1000 mg Injection"
+      ]
+    },
+    {
+      "slug": "antiInfective",
+      "name": "Safetime-S",
+      "img": "image/MedPics/SafetimeS.png",
+      "info": [
+        "Ceftriaxone 250 mg + 125 mg Sulbactam Injection",
+        "Ceftriaxone 500 mg + 250 mg Sulbactam Injection",
+        "Ceftriaxone 1000 mg + 500 mg Sulbactam Injection"
+      ]
+    },
+    {
+      "slug": "antiInfective",
+      "name": "Trexcef 200",
+      "img": "image/MedPics/Trexcef.png",
+      "info": [
+        "Cefixime 50 mg Dry Syrup",
+        "Cefixime 100 mg Dry Syrup / Dispersible Tablets",
+        "Cefixime 200 mg Dispersible Tablets"
+      ]
+    },
+    {
+      "slug": "antiInfective",
+      "name": "Trexcef AZ",
+      "img": "image/MedPics/TrexcefAZ.png",
+      "info": [
+        "Cefixime 200 mg + Azithromycin 250 mg Tablets"
+      ]
+    },
+    {
+      "slug": "antiInfective",
+      "name": "Trexpod 200",
+      "img": "image/MedPics/Trexpod.png",
+      "info": []
+    },
+    {
+      "slug": "bonehealth",
+      "name": "Blocal K2-7",
+      "info": [
+        "Calcium 500 mg",
+        "Vitamin D3 400 IU",
+        "K2-7 55 mcg with Bone Matrix Minerals Magnesium, Zinc, Copper, Boron and Manganese"
+      ]
+    },
+    {
+      "slug": "bonehealth",
+      "name": "Zeropore Total",
+      "info": [
+        "Advanced Formula for Osteoporosis and Fracture Management with Cissus Quadrangularis, Calcium, D3 & K2-7"
+      ]
+    },
+    {
+      "slug": "bonehealth",
+      "name": "TREXCORT-T 40 Inj",
+      "info": [
+        "Triamcinolone acetonide 40 mg Injection"
+      ]
+    },
+    {
+      "slug": "dermatology",
+      "name": "Givtra",
+      "info": [
+        "Itraconazole 100 mg Capsules",
+        "Itraconazole 200 mg Capsules"
+      ]
+    },
+    {
+      "slug": "dermatology",
+      "name": "LuliBoss",
+      "img": "image/MedPics/luliboss.png",
+      "info": [
+        "Luliconazole 1% w/w Cream"
+      ]
+    },
+    {
+      "slug": "dermatology",
+      "name": "Mycobeta-NM Cream",
+      "info": [
+        "Clobetasol Propionate IP 0.05% w/w",
+        "Neomycin Sulphate IP 0.5% w/w",
+        "Miconazole Nitrate IP 2.0% w/w",
+        "Chlorocresol (as Preservatives) IP 0.1% w/w",
+        "Cream Base Q.S"
+      ]
+    },
+    {
+      "slug": "diabetology",
+      "name": "Nurotin Forte",
+      "info": []
+    },
+    {
+      "slug": "gynaecology",
+      "name": "Folyx",
+      "img": "image/MedPics/folyx.png",
+      "info": [
+        "L-Methylfolate Calcium 1 mg Tablets"
+      ]
+    },
+    {
+      "slug": "gynaecology",
+      "name": "Folyx NV",
+      "img": "image/MedPics/folyxNV.png",
+      "info": [
+        "Doxylamine succinate 10 mg + Pyridoxine HCL 10 mg + Folic acid 2.5 mg Tablets",
+        "Doxylamine succinate 20 mg + Pyridoxine HCL 20 mg + Folic acid 5 mg Tablets"
+      ]
+    },
+    {
+      "slug": "gynaecology",
+      "name": "LycoRose Soft Gel",
+      "info": [
+        "Pomegranate 10 mg + Grape Seed Extract 25 mg + Lycopene 6% 8000 mcg + Lutein 8% 2 mg + Beta Carotene (10%) 20 mg + Vit.B1 2 mg + Vit.B2 2.5 mg + Vit.B12 15 mcg+ Vit.B6 3 mg + Folic Acid 1 mg"
+      ]
+    },
+    {
+      "slug": "gynaecology",
+      "name": "MV99 Syrup",
+      "info": []
+    },
+    {
+      "slug": "gynaecology",
+      "name": "Ovahope",
+      "img": "image/MedPics/Ovahope.png",
+      "info": [
+        "Advanced PCOS Formula with Myo-Inositol, DCI, L-Methylfolate, D3 & Fertility and PCOS Essential Nutrient"
+      ]
+    },
+    {
+      "slug": "gynaecology",
+      "name": "UT99 Syrup",
+      "img": "image/MedPics/UT99.png",
+      "info": [
+        "Herbal Uterine Tonic"
+      ]
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Eatomax",
+      "img": "image/MedPics/Eatomax.png",
+      "info": [
+        "Cyproheptadine HCL 2 mg + Tricholine Citrate 275 mg / 5 ml Syrup"
+      ]
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Jolyfeel-H Cream",
+      "img": "image/MedPics/JolyfeelH.png",
+      "info": [
+        "Calcium Dobesilate 0.25% + Lignocaine 3% + Zinc Oxide 5% + Hydrocortisone acetate 0.25% Cream"
+      ]
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Jolyfeel-L",
+      "img": "image/MedPics/JolyfeelL.png",
+      "info": [
+        "Lactulose Solution USP 10 gm /15 ml"
+      ]
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Jolyfeel-Plus",
+      "img": "image/MedPics/JolyfeelPlus.png",
+      "info": [
+        "Liquid Paraffin 1.25 ml + Milk of Magnesium 3.75 ml + Sodium Picosulphate 3.33 mg/ 5 ml"
+      ]
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Jolyfeel-SF",
+      "img": "image/MedPics/JolyfeelSF.png",
+      "info": [
+        "Isabgol (Psyllium Husk) 65.30 % w/w Effervesscent Powder"
+      ]
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Pantomed-40",
+      "info": []
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Pantomed-DSR",
+      "info": []
+    },
+    {
+      "slug": "gastroenterology",
+      "name": "Nomit",
+      "img": "image/MedPics/Nomit.png",
+      "info": [
+        "Ondansetron 4 mg Mouth Dissolving Tablets",
+        "Ondansetron 2 mg/5ml Syrup",
+        "Ondansetron 2 mg Injection"
+      ]
+    },
+    {
+      "slug": "hematology",
+      "name": "Blofer-XT Syrup",
+      "info": [
+        "Ferrous ascorbate eq. to elemental Iron 30 mg + Folic acid 550 mcg /5 ml Syrup"
+      ]
+    },
+    {
+      "slug": "hematology",
+      "name": "Blofer-XT Tablets",
+      "info": [
+        "Ferrous ascorbate eq. to elemental Iron 100 mg + Folic acid 1.5 mg + Zinc 22.5 mg Tablets"
+      ]
+    },
+    {
+      "slug": "hepatology",
+      "name": "Hepa99 Syrup",
+      "img": "image/MedPics/Hepa99.png",
+      "info": [
+        "Double Strength Ayurvedic Liver Tonic"
+      ]
+    },
+    {
+      "slug": "hepatology",
+      "name": "Hepa99 Forte",
+      "img": "image/MedPics/Hepa99Pro.png",
+      "info": [
+        "Advanced Liver Care Formula with Silymarin, Choline, Inositol, Alpha Lipoic acid, Co Q10, Amino Acids L-Carnitine, L-Ornithine, L-Glutathione, NALC, Vitamins & Minerals"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "B-Folyx",
+      "img": "image/MedPics/Bfolyx.png",
+      "info": [
+        "Full Spectrum B-Complex Drops",
+        "Full Spectrum B-Complex Syrup",
+        "Full Spectrum B-Complex Tablets"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "Blofer-XT Drop",
+      "info": []
+    },
+    {
+      "slug": "paediatrics",
+      "name": "MV99 Drop",
+      "img": "image/MedPics/MV99.png",
+      "info": [
+        "Multivitamin with Vitamin D3, Lysine & Multiminerals Drops/Syrup"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "Trex D3 Drop",
+      "img": "image/MedPics/TrexD3.png",
+      "info": [
+        "Cholecalciferol 800 IU/ml Drops",
+        "Cholecalciferol 60000 IU Soft Gel Capsules / Tablets",
+        "Cholecalciferol 60000 IU Granules Sachets"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "Trexmef-PDS",
+      "info": []
+    },
+    {
+      "slug": "paediatrics",
+      "name": "Trextus-P Drop",
+      "info": [
+        "Chlorpheniramine Maleate 1 mg + Phenylepherine 2.5 mg + Paracetamol 125 mg/ ml Drop"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "Trextus-P Syrup",
+      "info": [
+        "Chlorpheniramine Maleate 2 mg + Phenylepherine 5 mg + Paracetamol 250 mg/ 5 ml Syrup"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "TruZinc Drop",
+      "img": "image/MedPics/TrueZinc.png",
+      "info": [
+        "Zinc acetate eq. to elemental Zinc 10 mg / ml Drops"
+      ]
+    },
+    {
+      "slug": "paediatrics",
+      "name": "TruZinc Syrup",
+      "img": "image/MedPics/TrueZinc.png",
+      "info": [
+        "Zinc acetate eq. to elemental Zinc 20 mg / 5 ml Syrup"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Aclotrex-Acer",
+      "img": "image/MedPics/AclotrexAcer.png",
+      "info": [
+        "Aceclofenac 200 mg SR + Rabeprazole 20 mg Enteric coated Pellets Capsules"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Aclotrex-P",
+      "img": "image/MedPics/AclotrexP.png",
+      "info": [
+        "Aceclofenac 100 mg + Paraceetamol 325 mg Tablets"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Aclotrex-SP",
+      "img": "image/MedPics/AclotrexSP.png",
+      "info": [
+        "Aceclofenac 100 mg + Paraceetamol 325 mg + Serratiopeptidase 15 mg EC Tablets"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Bolo-650",
+      "info": [
+        "Paracetamol (as sustained release) IP 650 mg Excipients q.s"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Rutrex-D",
+      "img": "image/MedPics/RutrexD.png",
+      "info": [
+        "Diclofenac 50 mg + Rutoside 48 mg + Bromelain 90 mg + Trypsin 100 mg"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Ultrex-AQ",
+      "img": "image/MedPics/UltrexAQ.png",
+      "info": [
+        "Diclofenac 75 mg / ml Injection"
+      ]
+    },
+    {
+      "slug": "painfever",
+      "name": "Trextra Tablets",
+      "img": "image/MedPics/Trextra.png",
+      "info": [
+        "Tramadol 37.5 mg + Paracetamol 325 mg Tablets"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "24 FM",
+      "img": "image/MedPics/24FM.png",
+      "info": [
+        "Fexofenadine 120 mg + Montelukast 10 mg Tablets"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "24 FM-LC",
+      "img": "image/MedPics/24FMLC.png",
+      "info": [
+        "Levocetrizine 5 mg + Montelukast 10 mg Tablets"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "Blotus-DX Soft Gel",
+      "info": [
+        "Dextromethorphan Hydrobromide 10 mg + Phenylephrine Hydrochloride 5 mg+ Chlorpheniramine Maleate 2 mg"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "Blotus-DX Syrup",
+      "info": []
+    },
+    {
+      "slug": "respiratory",
+      "name": "Trextus-CD",
+      "img": "image/MedPics/trextuscd.png",
+      "info": [
+        "Codeine Phosphate 10 mg + Chlorpheniramine Maleate 4 mg/5 ml Syrup"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "Trextus-DX",
+      "img": "image/MedPics/TrextusDX.png",
+      "info": []
+    },
+    {
+      "slug": "respiratory",
+      "name": "Trextus-LS",
+      "img": "image/MedPics/TrextusLS.png",
+      "info": [
+        "Levosalbutamol 1 mg + Ambroxol 30mg + Guiphenesin 50 mg/ 5 ml syrup"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "Trextus-P Drop",
+      "img": "image/MedPics/TrextusP.png",
+      "info": [
+        "Chlorpheniramine Maleate 1 mg + Phenylepherine 2.5 mg + Paracetamol 125 mg/ ml Drop"
+      ]
+    },
+    {
+      "slug": "respiratory",
+      "name": "Trextus-P Syrup",
+      "img": "image/MedPics/TrextusP.png",
+      "info": [
+        "Chlorpheniramine Maleate 2 mg + Phenylepherine 5 mg + Paracetamol 250 mg/ 5 ml Syrup"
+      ]
+    },
+    {
+      "slug": "urology",
+      "name": "AlkaQuik Syrup",
+      "img": "image/MedPics/Alkaquik.png",
+      "info": [
+        "Disodium Hydrogen Phosphate 1.53 gm/5ml Syrup"
+      ]
+    },
+    {
+      "slug": "urology",
+      "name": "Rena 99 Syrup",
+      "img": "image/MedPics/Rena99.png",
+      "info": [
+        "Herbal Kidney Stone Remover Tonic"
+      ]
+    }
+  ]
+}
