@@ -34,12 +34,13 @@ function therapyIcon(key) {
   return `<svg class="therapy-icon" viewBox="0 0 48 48" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${art[key]}"/></svg>`
 }
 
-function buildPages({categories,products},icon,therapyIcon) {
+function buildPages({categories,products},icon,therapyIcon,copy) {
+  const {about,leader,pharma,nutrition,careers,contact} = copy
   const files={}
   const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-  const address='17, Radhe Park, Near Asho Palav, Vatva, Ahmedabad 382440, Gujarat, India'
+  const address='17, Radhe Park, Near Asho Palav, Vatva, Ahmedabad-382440 Gujarat (India)'
   const email='<a href="mailto:info@bloemed.com">info@bloemed.com</a>'
-  const phone='<a href="tel:+917985656616">+91 79856 56616</a>'
+  const phone='<a href="tel:+917985656616">+91 7985656616</a>'
   const map='https://maps.google.com/maps?q='+encodeURIComponent(address)
   const name='Bloemed Pharmaceuticals'
   const link=(slug,label,cls='')=>`<a class="${cls}" href="${slug}.html">${label}</a>`
@@ -58,7 +59,7 @@ function buildPages({categories,products},icon,therapyIcon) {
       <div>${logo}<p>${name} Private Limited<br>${address}</p></div>
       <div><h3>Company</h3>${company}${link('careers','Careers')}</div>
       <div><h3>Our business</h3>${business}${link('products','All products')}</div>
-      <div><h3>Get in touch</h3>${email}${phone}${link('contact','Contact us')}</div>
+      <div><h3>Get In Touch</h3>${email}${phone}${link('contact','Contact us')}</div>
     </div>
     <div class="fineprint">${motionButton}<span>© ${name} Private Limited</span>
       <a href="https://www.facebook.com/profile.php?id=61556404896538">Facebook ${icon('up')}</a>
@@ -128,24 +129,24 @@ function buildPages({categories,products},icon,therapyIcon) {
 `
   }
   const slides=[
-    [name,'Advancing health.','Enriching lives.','We develop and manufacture quality pharmaceuticals and nutraceuticals to make healthcare more accessible across India.','products','Explore Products','about','About Us','capsule'],
-    ['Pharmaceuticals','From research','to patient care.','Our formulations span 12 therapeutic areas, from respiratory care and anti-infectives to paediatrics.','domesticpharmaceuticals','Our Medicines','products','All Products','lab'],
-    ['Nutraceuticals','Nutrition for','everyday health.','Explore our work in vitamins, minerals and dietary supplements for different nutritional needs.','domesticnutraceuticals','Explore Nutrition','contact','Contact Us','leaf']
+    [name+' Private Limited',copy.tagline.split(' Health')[0],copy.tagline.slice(copy.tagline.indexOf('Health')),copy.intro,'products','Explore Products','about','About Us','capsule'],
+    [name,'Domestic','Pharmaceuticals',pharma[1].split(', including')[0]+'.','domesticpharmaceuticals','Read More','products','All Products','lab'],
+    [name,'Domestic','Nutraceuticals',nutrition[3].split('. ')[0]+'.','domesticnutraceuticals','Read More','contact','Contact Us','leaf']
   ]
   const photo=type=>`<div class="photo ${type}" aria-hidden="true"><img alt="" loading="lazy" src="assets/${type==='capsule'?'capsule':'research-nutrition'}.png"></div>`
   const controls=(key,what)=>`<div class="arrows"><button class="circle prev" data-${key}="-1" aria-label="Previous ${what}">${icon('arrow')}</button><button class="circle" data-${key}="1" aria-label="Next ${what}">${icon('arrow')}</button></div>`
   const areaCards=areas.map(([slug,label])=>`<a class="area" href="${slug}.html">${therapyIcon(slug)}<h3>${esc(label)}</h3>${icon('up')}</a>`).join('\n')
   const areaSection=`<section class="wrap block therapies" id="therapies">
-    <div class="between"><div>${kicker('Our portfolio')}<h2>Therapeutic areas</h2></div>
+    <div class="between"><div>${kicker('Product portfolio')}<h2>Therapeutic areas</h2></div>
     <div class="rail-tools">${action('products','View all products','text-link')}${controls('rail','therapeutic areas')}</div></div>
     <div class="rail">${areaCards}</div>
   </section>`
-  const contactStrip=`<section class="band"><div class="wrap between"><h2>Have a question for our team?</h2>${action('contact','Get in touch')}</div></section>`
+  const contactStrip=`<section class="band"><div class="wrap between"><h2>Please Feel Free To Contact Us</h2>${action('contact','Get in touch')}</div></section>`
   const leadership=`<section class="wrap block split">
     <img class="portrait" loading="lazy" src="image/team-2.jpg" alt="Rajeev Srivastava">
-    <div>${kicker('Leadership')}<h2>Rajeev Srivastava</h2><h3>Founder, CEO &amp; Chief Marketing Officer</h3>
-      <p>Rajeev founded Bloemed after a career in pharmaceutical sales and marketing at Emcure, Nicholas Piramal, Cadila Pharma and Trexgen.</p>
-      ${action('management','Meet our founder','text-link')}</div>
+    <div>${kicker('Management')}<h2>Rajeev Srivastava</h2><h3>Founder, CEO &amp; Chief Marketing Officer</h3>
+      <p>${esc(leader[0])}</p>
+      ${action('management','Read More','text-link')}</div>
     </section>`
   page('index','Home',slides[0][3],`
     <section class="hero" aria-label="About Bloemed" aria-roledescription="carousel">
@@ -153,8 +154,8 @@ function buildPages({categories,products},icon,therapyIcon) {
       ${slides.map(([tag,a,b,desc,url,cta,url2,cta2,pic],i)=>`<div class="slide"${i?' hidden':''}>
         ${i?photo(pic):'<img src="assets/capsule.png" fetchpriority="high" class="hero-art" alt=""><canvas class="orbit" aria-hidden="true"></canvas>'}
         <div class="wrap"><div class="copy">${kicker(tag)}
-          <h1><span class="line"><span>${a}</span></span><span class="line"><span>${b}</span></span></h1>
-          <p class="lead">${desc}</p>
+          <h1><span class="line"><span>${esc(a)}</span></span> <span class="line"><span>${esc(b)}</span></span></h1>
+          <p class="lead">${esc(desc)}</p>
           <div class="actions">${action(url,cta)}${link(url2,cta2,'button outline')}</div>
         </div></div></div>`).join('\n')}
       </div>
@@ -162,49 +163,51 @@ function buildPages({categories,products},icon,therapyIcon) {
     </section>
     ${areaSection}
     <section class="science"><div class="wrap split block">
-      <div class="helix"><canvas aria-hidden="true"></canvas></div><div>${kicker('About Bloemed')}<h2>Based in Ahmedabad.<br>Focused on patients.</h2>
-      <p>We founded Bloemed Pharmaceuticals in 2021 to make quality medicines more affordable. Our team brings together research, manufacturing and distribution for the Indian market.</p>
-      ${action('about','Our story','text-link')}</div>
+      <div class="helix"><canvas aria-hidden="true"></canvas></div><div>${kicker('About Us')}<h2>About Bloemed</h2>
+      <p>${esc(about[1])}</p>
+      ${action('about','Read More','text-link')}</div>
     </div></section>
-    <section class="wrap block">${kicker('Our business')}<h2>Medicines and nutrition</h2>
+    <section class="wrap block">${kicker(name)}<h2>Our Business</h2>
       <div class="twins">
-        <a href="domesticpharmaceuticals.html">${photo('capsule')}<h3>Pharmaceuticals ${icon('up')}</h3><p>Explore our range of formulations across 12 areas of care.</p></a>
-        <a href="domesticnutraceuticals.html">${photo('leaf')}<h3>Nutraceuticals ${icon('up')}</h3><p>Discover vitamins, minerals and dietary supplements.</p></a>
+        <a href="domesticpharmaceuticals.html">${photo('capsule')}<h3>Domestic Pharmaceuticals ${icon('up')}</h3><p>${esc(copy.pharmaceuticals)}</p></a>
+        <a href="domesticnutraceuticals.html">${photo('leaf')}<h3>Domestic Nutraceuticals ${icon('up')}</h3><p>${esc(copy.nutraceuticals)}</p></a>
       </div>
     </section>
     <div class="tint">${leadership}</div>${contactStrip}`)
   const intro=(label,title,description='')=>`<div class="intro">${kicker(label)}<h1>${esc(title)}</h1>${description?`<p class="lead">${esc(description)}</p>`:''}</div>`
   const feature=(tag,title,desc,pic,extra='')=>`<section class="tint"><div class="wrap split block"><div>${intro(tag,title,desc)}${extra}</div>${photo(pic)}</div></section>`
   const points=(label,title,items)=>`<section class="wrap block split points"><div>${kicker(label)}<h2>${title}</h2></div><div>${items.map(([heading,copy])=>`<article><h3>${heading}</h3><p>${copy}</p></article>`).join('\n')}</div></section>`
-  page('about','About us','Meet Bloemed, an Ahmedabad-based pharmaceutical company founded in 2021.',
-    feature('About us','Our story','A team of pharmaceutical professionals founded Bloemed in Ahmedabad in 2021. We share a goal of making quality medicines more affordable and accessible.','lab',action('products','Explore products'))+
-    points('Our approach','How we work',[
-      ['Research and development','We work with scientists and academic partners to study unmet patient needs and develop new formulations.'],
-      ['Manufacturing and quality','Our teams follow Good Manufacturing Practices (GMP) and take responsibility for consistency across production.'],
-      ['People and communities','Honesty, respect and inclusion guide our decisions. We support community health education and work to reduce our environmental impact.'],
-      ['Looking ahead','We serve the Indian market today and aim to bring our medicines to patients in more countries.']
-    ])+'<div class="tint">'+leadership+'</div>'+contactStrip)
-  page('management','Management','Meet Rajeev Srivastava, founder, CEO and Chief Marketing Officer of Bloemed Pharmaceuticals.',`
-    <section class="wrap split block profile"><img class="portrait" src="image/team-2.jpg" alt="Rajeev Srivastava"><div>${intro('Management','Rajeev Srivastava')}
+  const prose=paragraphs=>`<section class="wrap block prose">${paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`
+  const disclosures=items=>`<div class="read-more">${items.map(([title,body])=>
+    `<details><summary>${esc(title)}${icon('plus')}</summary><p>${esc(body)}</p></details>`
+  ).join('')}</div>`
+  const parts=text=>text.split(/: (.*)/).slice(0,2)
+  const purpose=[2,4].map(i=>[esc(about[i]),esc(about[i+1])])
+  page('about','About Bloemed',about[1].split('. ')[0]+'.',
+    feature(about[0],'About Bloemed',about[1],'lab',action('products','Product Portfolio'))+
+    points(name,'Our Mission &amp; Vision',purpose)+
+    `<section class="tint"><div class="wrap split block points"><div>${kicker(about[0])}<h2>${esc(about[6])}</h2></div>
+      ${disclosures(about.slice(7,14).map(parts))}</div></section>
+    <section class="wrap block split points"><div>${kicker(about[0])}<h2>${about[14]}</h2>
+      <p>${esc(about[15].split(' •')[0])}</p>
+      <div class="topics">${areasLinks}${link('domesticnutraceuticals','Nutraceuticals')}</div>
+      <p>${esc(about[15].split('list... ')[1])}</p>${action('products','Product list','text-link')}</div>
+      <div>${[16,18,20,22,24].map(i=>`<article><h3>${esc(about[i])}</h3><p>${esc(about[i+1])}</p></article>`).join('')}</div>
+    </section><div class="tint">${leadership}</div>`+contactStrip)
+  page('management','Management',leader[0].split('. ')[0]+'.',`
+    <section class="tint"><div class="wrap split block profile"><img class="portrait" src="image/team-2.jpg" alt="Rajeev Srivastava">
+      <div>${intro('Management','Rajeev Srivastava')}
       <h3>Founder, CEO &amp; Chief Marketing Officer</h3>
-      <p>Rajeev began his career at Emcure, working in pharmaceutical sales. At Nicholas Piramal, now part of Abbott, he gained experience in marketing medicines across international markets.</p>
-      <p>He went on to work in regulatory and operational roles at Cadila Pharma before helping lead marketing at Trexgen. At Bloemed, he brings these teams together to expand access to medicines and nutritional products.</p>
-      ${action('about','About Bloemed','text-link')}</div></section>${contactStrip}`)
-  page('domesticpharmaceuticals','Domestic pharmaceuticals',slides[1][3],
-    feature('Our business','Pharmaceuticals','We develop, manufacture and market pharmaceutical formulations in India across 12 therapeutic areas.','capsule',action('products','Find a product'))+
-    areaSection+points('Formulations','Our range',[
-      ['Oral medicines','Our portfolio includes tablets, capsules, syrups and drops, with paediatric formulations listed separately.'],
-      ['Topical formulations','Our dermatology range includes creams and other topical preparations.'],
-      ['Injectables','Our injectable formulations span several areas, including anti-infectives and pain management.']
-    ])+contactStrip)
-  page('domesticnutraceuticals','Domestic nutraceuticals',slides[2][3],
-    feature('Our business','Nutraceuticals','We develop nutritional supplements for the Indian market, from essential vitamins and minerals to specialised formulations.','leaf',action('products','Browse products'))+
-    points('Nutrition','Our focus',[
-      ['Vitamins and minerals','Our formulations include vitamin D3, B-complex vitamins, iron and zinc in a range of formats.'],
-      ['Specialised supplements','Our team combines nutrients in formulations for areas such as bone health and women’s health.'],
-      ['Product development','We research ingredients and delivery formats, including drops, tablets and soft gels.']
-    ])+contactStrip)
-
+      <p>${esc(leader[0])}</p><p>${esc(leader[1])}</p></div></div></section>${prose(leader.slice(2))}${contactStrip}`)
+  page('domesticpharmaceuticals','Domestic Pharmaceuticals',copy.pharmaceuticals,
+    feature('Our Business','Domestic Pharmaceuticals',pharma[0],'capsule',action('products','Product Portfolio'))+
+    `<section class="wrap block split points"><div>${kicker(name)}<h2>Therapeutic areas</h2><p>${esc(pharma[1])}</p></div>
+      ${disclosures(pharma.slice(2,12).map(parts))}</section><div class="tint">${prose(pharma.slice(12))}</div>`+areaSection+contactStrip)
+  page('domesticnutraceuticals','Domestic Nutraceuticals',copy.nutraceuticals,
+    feature('Our Business','Domestic Nutraceuticals',nutrition[0],'leaf',action('products','Product Portfolio'))+
+    `<section class="wrap block split points"><div>${kicker(name)}<h2>Nutraceutical Formulations</h2>
+      <p>${esc(nutrition[1])}</p><p>${esc(nutrition[2])}</p></div>
+      <div>${nutrition.slice(3).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`+contactStrip)
   function catalogue(category){
     const all=!category
     const title=all?'Our products':categories[category]
@@ -218,9 +221,9 @@ function buildPages({categories,products},icon,therapyIcon) {
           <a class="text-link" href="contact.html?product=${encodeURIComponent(name)}">Enquire about ${esc(name)} ${icon('arrow')}</a></div>
         </div>
       </details>`).join('\n')
-    const desc=all?'Browse Bloemed products by brand, ingredient or therapeutic area.':`Explore ${title.toLowerCase()} products from Bloemed Pharmaceuticals.`
+    const desc=all?copy.portfolio:title+' | '+name+' Private Limited'
     page(category||'products',title,desc,`<section class="wrap block catalogue">
-      ${all?intro('Portfolio',title):action('products','All products','text-link back')+intro('Therapeutic area',title)}
+      ${all?intro(name,title,desc):action('products','All products','text-link back')+intro('Therapeutic area',title)}
       <div class="filters">
         <label class="field">${icon('search')}<input type="search" aria-label="Search by brand or ingredient" placeholder="Search by brand or ingredient"></label>
         ${all?`<select aria-label="Therapeutic area"><option value="">All therapeutic areas</option>${areas.map(([slug,label])=>`<option value="${slug}">${esc(label)}</option>`).join('')}</select>`:''}
@@ -229,7 +232,7 @@ function buildPages({categories,products},icon,therapyIcon) {
       <p class="count" role="status">${records.length} ${records.length===1?'entry':'entries'}</p>
       <div class="empty" hidden><h2>No matching products</h2><p>Try a shorter name or check the spelling.</p>${action('products','Browse all products','text-link')}</div>
       <div class="listing">${rows}</div>
-      <p class="note">For information only. Confirm current details on the approved product label. Consult a qualified healthcare professional for medical advice.</p>
+      <p class="note">Confirm product details with Bloemed Pharmaceuticals. Consult a qualified healthcare professional for medical advice.</p>
     </section>${contactStrip}`)
   }
   catalogue()
@@ -247,9 +250,9 @@ function buildPages({categories,products},icon,therapyIcon) {
     <button class="button" type="submit">${jobs?'Submit application':'Send message'}${icon('arrow')}</button>
     <div class="feedback" role="status"></div>
   </form>`
-  page('contact','Contact us','Phone, email and office location for Bloemed Pharmaceuticals in Ahmedabad.',`
+  page('contact','Contact us',contact[1]+' | '+name,`
     <section class="tint"><div class="wrap split block forms">
-      <div>${intro('Contact us','Get in touch','For product information, business enquiries and general questions, reach our team in Ahmedabad.')}
+      <div>${intro(contact[0],contact[1])}
         <div class="contact-info">
           <div>${icon('phone')}${phone}</div><div>${icon('mail')}${email}</div>
           <div>${icon('pin')}<a href="${map}">${address}</a></div>
@@ -257,10 +260,10 @@ function buildPages({categories,products},icon,therapyIcon) {
       </div>${form(false)}
     </div></section>
     <iframe src="${map}&amp;z=15&amp;output=embed" title="Bloemed office in Ahmedabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`)
-  page('careers','Careers','Explore careers at Bloemed Pharmaceuticals and submit your résumé.',`
+  page('careers','Careers',careers[2],`
     <section class="tint"><div class="wrap split block forms">
-      <div>${intro('Careers','Join our team','Build a career in pharmaceutical sales, business development or product management. Tell us where you’d like to contribute.')}
-        <p>We offer mentorship from experienced colleagues and a workplace where people from different backgrounds can grow together.</p>
+      <div>${intro(careers[0],careers[1],careers[2])}
+        <div class="benefits">${[3,5,7].map(i=>`<article><h3>${careers[i]}</h3><p>${esc(careers[i+1])}</p></article>`).join('')}</div>
         ${photo('lab')}
       </div>${form(true)}
     </div></section>`)
@@ -270,6 +273,7 @@ function buildPages({categories,products},icon,therapyIcon) {
 }
 
 const data = JSON.parse(readFileSync(new URL('./catalog.json', import.meta.url)))
-for (const [file, html] of Object.entries(buildPages(data,icon,therapyIcon))) {
+const copy = JSON.parse(readFileSync(new URL('./copy.json', import.meta.url)))
+for (const [file, html] of Object.entries(buildPages(data,icon,therapyIcon,copy))) {
   writeFileSync(new URL('../'+file, import.meta.url),html)
 }
