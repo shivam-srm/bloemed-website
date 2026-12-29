@@ -129,7 +129,7 @@ function buildPages({categories,products},icon,therapyIcon) {
     ['Pharmaceuticals','From research','to patient care.','Our formulations span 12 therapeutic areas, from respiratory care and anti-infectives to paediatrics.','domesticpharmaceuticals','Our Medicines','products','All Products','lab'],
     ['Nutraceuticals','Nutrition for','everyday health.','Explore our work in vitamins, minerals and dietary supplements for different nutritional needs.','domesticnutraceuticals','Explore Nutrition','contact','Contact Us','leaf']
   ]
-  const photo=type=>`<div class="photo ${type}" aria-hidden="true"></div>`
+  const photo=type=>`<div class="photo ${type}" aria-hidden="true"><img alt="" loading="lazy" src="assets/${type==='capsule'?'capsule':'research-nutrition'}.png"></div>`
   const controls=(key,what)=>`<div class="arrows"><button class="circle prev" data-${key}="-1" aria-label="Previous ${what}">${icon('arrow')}</button><button class="circle" data-${key}="1" aria-label="Next ${what}">${icon('arrow')}</button></div>`
   const areaCards=areas.map(([slug,label])=>`<a class="area" href="${slug}.html">${therapyIcon(slug)}<h3>${esc(label)}</h3>${icon('up')}</a>`).join('\n')
   const areaSection=`<section class="wrap block therapies" id="therapies">
@@ -210,7 +210,7 @@ function buildPages({categories,products},icon,therapyIcon) {
       <details class="product" data-area="${slug}">
         <summary>${therapyIcon(slug)}<span>${esc(name)}</span><small>${esc(categories[slug])}</small>${icon('plus')}</summary>
         <div class="details">
-          ${img?`<img src="${img}" alt="${esc(name)} packaging" loading="lazy">`:''}
+          ${img?`<img src="${img}" alt="${esc(name)} product image" loading="lazy">`:''}
           <div>${info.length?`<h3>Formulation</h3><ul>${info.map(line=>`<li>${esc(line)}</li>`).join('')}</ul>`:'<p>Contact Bloemed for the current formulation and pack information.</p>'}
           <a class="text-link" href="contact.html?product=${encodeURIComponent(name)}">Enquire about ${esc(name)} ${icon('arrow')}</a></div>
         </div>

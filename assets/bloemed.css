@@ -122,9 +122,10 @@ nav details[open] summary .icon {transform:rotate(180deg)}
 .split,.twins {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:8%}
 .split p:not(.kicker) {font-size:18px}
 .photo,.portrait {display:block;width:100%;aspect-ratio:1.32;object-fit:cover;border-radius:24px;background:var(--ice) center/cover no-repeat}
-.photo.lab,.photo.leaf {background-image:url("research-nutrition.png");background-size:201% auto;background-position:left center}
-.photo.leaf {background-position:right center}
-.photo.capsule {background-image:url("capsule.png")}
+.photo {position:relative;overflow:hidden}
+.photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.lab img,.photo.leaf img {width:201%;object-position:left center}
+.photo.leaf img {left:auto;object-position:right center}
 .portrait {object-position:center 28%;max-height:485px}
 .twins {gap:28px;margin-top:34px;align-items:start}
 .twins .photo {aspect-ratio:1.8}
@@ -218,7 +219,7 @@ iframe {display:block;width:100%;height:370px;border:0}
   .slide {min-height:520px;padding:54px 0 118px}
   .copy h1 {font-size:5.8vw}
   .copy .lead {font-size:16px}
-  .slide .photo {width:47%;background-size:auto 100%}
+  .slide .photo {width:47%}
   .button {min-height:50px;padding-inline:22px}
   .rail {grid-auto-columns:calc((100% - 2 * var(--gap))/3)}
   .footer-grid {grid-template-columns:1.35fr 1fr}
@@ -252,7 +253,6 @@ iframe {display:block;width:100%;height:370px;border:0}
     mask-image:linear-gradient(transparent 6%,#000 22%,#000 86%,transparent 99%);mask-composite:add;
   }
   .hero-art {width:min(88vw,450px);height:min(88vw,450px);bottom:14px;mask-image:linear-gradient(transparent,#000 17%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 11%,#000 90%,transparent);mask-composite:intersect}
-  .slide .photo {background-size:201% auto}
   .slider-bar {bottom:18px;justify-content:space-between;gap:10px}
   .arrows {gap:8px}
   .circle {width:40px;height:40px;background:#ffffffc9}
