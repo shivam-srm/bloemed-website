@@ -12,7 +12,15 @@ Run `python3 -m http.server 4173 --bind 127.0.0.1` from the repository root and 
 - Styles and interactions live in `assets/bloemed.css` and `assets/bloemed.js`.
 - The logo combines a shadow-free wordmark derived from the original JPEG and an animated SVG of the original molecule. The founder portrait and product photographs come from the repository. The generated capsule, lab and nutrition imagery is illustrative.
 
+## Search and link previews
+
+The generator writes canonical URLs, Open Graph and X cards, `sitemap.xml` and `robots.txt` for [Bloemed on Vercel](https://bloemed-website.vercel.app/). When changing domains, update the default origin in `src/build.mjs` and run the generator. Set `SITE_URL` for a one-off build at another origin.
+
+To refresh the 1200 × 630 social image, start the local preview and install the browser driver as described below, then run `CHROME_PATH="$(which google-chrome)" node src/share-card.mjs`. Commit the new `assets/bloemed-preview.jpg`.
+
 ## Animation
+
+On direct entry and reload, the preloader draws a heartbeat beneath the animated Bloemed logo while the first images load. It starts fading after at most 1.65 seconds. Internal navigation, history navigation, anchor links and reduced-motion preferences skip it.
 
 The orbital illustration and double helix are projected in `assets/motion.js`. The hero and footer controls share a motion preference on this device. The illustrations pause outside the viewport and respect the operating system’s reduced motion preference. The artwork is illustrative and does not represent a drug structure.
 

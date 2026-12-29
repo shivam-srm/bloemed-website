@@ -8,9 +8,10 @@ const browser = await chromium.launch({executablePath: process.env.CHROME_PATH})
 const errors = []
 mkdirSync('screenshots', {recursive:true})
 try {
-  for (const width of [1440,390,1024,768,320]) {
-    const page = await browser.newPage({viewport:{width,height:width===390?844:960}})
-    page.setDefaultTimeout(6000)
+  for (const width of [320,390,1440,1024,768]) {
+    const touch = width<=768
+    const page = await browser.newPage({viewport:{width,height:width===390?844:width===320?568:960},isMobile:touch,hasTouch:touch})
+    page.setDefaultTimeout(15000)
     page.on('pageerror', err => errors.push(err.message))
     page.on('response', res => {
       if (res.url().startsWith(base) && res.status() >= 400) errors.push(res.url())
@@ -25,16 +26,43 @@ try {
     })
     await page.route('https://maps.google.com/**', route => route.fulfill({body:'Map'}))
     const el = selector => page.locator(selector).first()
-    const click = selector => el(selector).click()
+    const click = selector => touch ? el(selector).tap() : el(selector).click()
+    await page.addInitScript(() => {
+      window.sawPreloader = false
+      window.startedAnimations = new Set()
+      document.addEventListener('animationstart',event=>window.startedAnimations.add(event.animationName))
+      const observer = new MutationObserver(() => {
+        if (document.querySelector('.preloader:not([hidden])')) {
+          window.sawPreloader = true
+          observer.disconnect()
+        }
+      })
+      observer.observe(document, {childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})
+      window.addEventListener('DOMContentLoaded', () => observer.disconnect(), {once:true})
+    })
     const visit = async path => {
       await page.goto(base+'/'+path)
       await page.evaluate(() => document.fonts.ready)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       assert(overflow <= 1, path+' overflows by '+overflow+' at '+width)
     }
-    for (const file of readdirSync('.').filter(name => name.endsWith('.html') && !name.startsWith('preview_') && name !== 'home.html')) {
+    const pages = readdirSync('.').filter(name => name.endsWith('.html') && !name.startsWith('preview_') && name !== 'home.html')
+    for (const file of pages) {
       await visit(file)
+      const pageInfo = await page.evaluate(()=>({
+        canonical: document.querySelector('link[rel="canonical"]').href,
+        share: document.querySelector('meta[property="og:url"]').content,
+        description: document.querySelector('meta[name="description"]').content,
+        og: document.querySelector('meta[property="og:description"]').content,
+        card: document.querySelector('meta[name="twitter:description"]').content
+      }))
+      assert.equal(pageInfo.share,pageInfo.canonical)
+      assert.equal(pageInfo.description,pageInfo.og)
+      assert.equal(pageInfo.card,pageInfo.og)
+      assert.equal(new URL(pageInfo.share).pathname,file==='index.html'?'/':'/'+file)
       if (file==='index.html') {
+        assert(await page.evaluate(()=>window.sawPreloader), 'Preloader on direct entry')
+        await el('.preloader').waitFor({state:'detached'})
         await page.waitForTimeout(1000)
         const contact = el('.utilities .button')
         assert(await contact.evaluate(el => {
@@ -54,23 +82,50 @@ try {
       }
     }
     console.log('Layouts passed at',width)
-    if (![1440,390].includes(width)) { await page.close(); continue }
+    if (![1440,390,320].includes(width)) { await page.close(); continue }
+    // Hold the dismissal timer while inspecting the short-lived animation.
+    const now = Date.now()
+    await page.clock.install({time:now})
+    await page.clock.pauseAt(now+60000)
     await visit('index.html')
+    const loader = el('.preloader')
+    assert(await loader.isVisible())
+    const duringLoad = await loader.evaluate(node=>[...window.startedAnimations,...node.getAnimations({subtree:true}).map(a=>a.animationName)])
+    for (const name of ['trace','mark-in','brand-float','brand-swing','brand-pulse']) {
+      assert(duringLoad.includes(name), 'Missing loader animation '+name)
+    }
+    await page.clock.resume()
+    await loader.waitFor({state:'detached'})
+    const animated = async names => {
+      try {
+        await page.waitForFunction(names=>names.every(name=>window.startedAnimations.has(name)),names)
+      } catch (error) {
+        console.log('Expected',names,'observed',await page.evaluate(()=>[...window.startedAnimations]))
+        throw error
+      }
+    }
+    await animated(['brand-float','brand-swing','brand-pulse','line-in','lift','focus-in'])
     const capture = selector => el(selector).evaluate(canvas=>canvas.toDataURL())
     const changed = async selector=>{
       const before = await capture(selector)
       await page.waitForTimeout(350)
       return before !== await capture(selector)
     }
-    await page.mouse.move(width*.78, width===390?550:350)
+    if (touch) await page.touchscreen.tap(width * .75, 470)
+    else await page.mouse.move(width*.78,350)
     assert(await changed('.orbit'), 'Orbital motion')
     await click('.slider-bar .motion-toggle')
     await page.waitForTimeout(200)
+    assert.equal(await page.evaluate(()=>document.querySelector('header .brand').getAnimations({subtree:true}).length),0)
     assert(!await changed('.orbit'), 'Pause must hold the orbit still')
     await page.reload()
     await page.waitForSelector('html.still')
+    assert(!await page.evaluate(()=>window.sawPreloader), 'Skip preloader when motion is paused')
     await click('.slider-bar .motion-toggle')
+    await el('.rail').scrollIntoViewIfNeeded()
+    await animated(['draw-icon'])
     await el('.helix').scrollIntoViewIfNeeded()
+    if(touch) await el('.helix canvas').tap()
     await page.waitForTimeout(500)
     assert(await changed('.helix canvas'), 'Helix animation')
     assert(!await changed('.orbit'), 'Offscreen animation stops')
@@ -83,9 +138,11 @@ try {
     console.log('Canvas, pause, persistence and reduced motion passed at',width)
     await click('[data-slide="1"]')
     assert.match(await el('.slide:visible h1').innerText(),/Pharmaceuticals/)
+    assert(await el('.slide:visible').evaluate(e=>e.scrollWidth<=innerWidth+1))
     await el('.slide:visible img').evaluate(img=>img.decode())
     await click('[data-slide="1"]')
     assert.match(await el('.slide:visible h1').innerText(),/Nutraceuticals/)
+    assert(await el('.slide:visible').evaluate(e=>e.scrollWidth<=innerWidth+1))
     await el('.slide:visible img').evaluate(img=>img.decode())
     await click('[data-slide="1"]')
     assert(await el('.hero-art').isVisible())
@@ -98,6 +155,7 @@ try {
     await click('nav summary')
     await click('nav a[href="about.html"]')
     await page.waitForURL('**/about.html')
+    assert(!await page.evaluate(()=>window.sawPreloader), 'Skip preloader on internal navigation')
     await click('.read-more summary')
     assert(await el('.read-more details[open] p').isVisible())
     await click('[data-search]')

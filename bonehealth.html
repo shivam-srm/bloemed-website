@@ -4,17 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bone health | Bloemed Pharmaceuticals</title>
-  <meta name="description" content="Bone health | Bloemed Pharmaceuticals Private Limited">
-  <link rel="canonical" href="https://www.bloemed.com/bonehealth.html">
+  <meta name="description" content="Explore Bloemed’s bone health portfolio (Blocal K2-7, Zeropore Total, TREXCORT-T 40 Inj). Contact our team for product information and availability.">
+  <link rel="canonical" href="https://bloemed-website.vercel.app/bonehealth.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="Bloemed Pharmaceuticals">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://bloemed-website.vercel.app/bonehealth.html">
+  <meta property="og:title" content="Bone health | Bloemed Pharmaceuticals">
+  <meta property="og:description" content="Explore Bloemed’s bone health portfolio (Blocal K2-7, Zeropore Total, TREXCORT-T 40 Inj). Contact our team for product information and availability.">
+  <meta property="og:image" content="https://bloemed-website.vercel.app/assets/bloemed-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bloemed Pharmaceuticals — Dedicated to Quality Health &amp; Wellness.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bone health | Bloemed Pharmaceuticals">
+  <meta name="twitter:description" content="Explore Bloemed’s bone health portfolio (Blocal K2-7, Zeropore Total, TREXCORT-T 40 Inj). Contact our team for product information and availability.">
+  <meta name="twitter:image" content="https://bloemed-website.vercel.app/assets/bloemed-preview.jpg">
+  <meta name="twitter:image:alt" content="Bloemed Pharmaceuticals — Dedicated to Quality Health &amp; Wellness.">
   <link rel="icon" href="assets/bloemed-molecule.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/bloemed-wordmark.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/bloemed.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/bloemed.css?v=3">
   <script src="assets/bloemed.js" defer></script>
-  <script src="assets/motion.js" defer></script>
+  <script src="assets/motion.js?v=2" defer></script>
 </head>
 <body>
+  <div class="preloader" aria-hidden="true" hidden>
+    <div class="loader-mark">
+      <img src="assets/bloemed-wordmark.webp" alt="" width="1866" height="843">
+      <svg xmlns="http://www.w3.org/2000/svg" class="brand-molecule" viewBox="-126 -122 260 246" aria-hidden="true" fill="#000">
+  <g class="brand-bonds">
+    <g class="brand-arm">
+      <path stroke="#000" stroke-width="4" fill="none" d="M0 0 -76 -13 -106 17"/>
+      <circle cx="-106" cy="17" r="10"/>
+      <circle cx="-76" cy="-13" r="20" fill="#ff3131"/>
+    </g>
+    <g class="brand-arm">
+      <path stroke="#000" stroke-width="4" fill="none" d="M0 0 83 -51 46 -89M83 -51 115 -84"/>
+      <circle cx="46" cy="-89" r="13"/>
+      <circle cx="115" cy="-84" r="13"/>
+      <circle cx="83" cy="-51" r="26" fill="#ff3131"/>
+    </g>
+    <path stroke="#000" stroke-width="4" fill="none" d="M0 0 -40 68 -74 66M-52 108 -40 68 -5 79M0 0 59 48 125 68M59 48 65 98"/>
+    <circle cx="-40" cy="68" r="18"/>
+    <circle cx="-74" cy="66" r="9"/>
+    <circle cx="-52" cy="108" r="9"/>
+    <circle cx="-5" cy="79" r="9"/>
+    <circle cx="59" cy="48" r="21"/>
+    <circle cx="125" cy="68" r="14"/>
+    <circle cx="65" cy="98" r="14"/>
+    <circle class="brand-core" r="45" fill="#ff3131"/>
+  </g>
+</svg>
+
+    </div>
+    <svg class="loader-trace" viewBox="0 0 240 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <defs><path id="heartbeat" pathLength="1" d="M2 23H82L92 15 101 27 112 3 123 41 134 16 142 23H238"/></defs>
+      <use href="#heartbeat" opacity=".13"/>
+      <use href="#heartbeat" class="trace-line"/>
+    </svg>
+  </div>
+  <script>(function showPreloader() {
+  const loader = document.querySelector('.preloader')
+  const navigation = performance.getEntriesByType('navigation')[0]
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let paused = false
+  try { paused = localStorage.getItem('bloemed-motion') === 'off' } catch {}
+  if (paused || reduced.matches || location.hash || navigation?.type === 'back_forward' ||
+      (internal && navigation?.type !== 'reload')) {
+    loader.remove()
+    return
+  }
+
+  const start = performance.now()
+  const listeners = new AbortController()
+  const options = {signal:listeners.signal, once:true, passive:true}
+  function dismiss() {
+    if (listeners.signal.aborted) return
+    listeners.abort()
+    clearTimeout(limit)
+    loader.classList.add('leaving')
+    setTimeout(() => loader.remove(), 260)
+  }
+  const limit = setTimeout(dismiss, 1650)
+  for (const event of ['keydown','pointerdown','wheel']) {
+    window.addEventListener(event, dismiss, options)
+  }
+  window.addEventListener('pagehide', () => loader.remove(), options)
+  reduced.addEventListener('change', dismiss, options)
+  document.addEventListener('DOMContentLoaded', async () => {
+    const images = document.querySelectorAll('.preloader img, .hero-art')
+    await Promise.allSettled([...images].map(img => img.decode()))
+    if (!listeners.signal.aborted) {
+      setTimeout(dismiss, Math.max(0, 850 - (performance.now() - start)))
+    }
+  }, options)
+  loader.hidden = false
+})()</script>
   <a class="skip" href="#content">Skip to content</a>
   <header>
       <div class="wrap top">
@@ -80,7 +171,7 @@
       <button type="button" aria-label="Close search" class="circle close"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <h2 id="find-title">Find a product</h2>
       <form action="products.html" role="search">
-        <label class="field"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.1 5.4L21 21"/></svg><input autofocus type="search" name="q" placeholder="Search by brand or ingredient" aria-label="Product search"></label>
+        <label class="field"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.1 5.4L21 21"/></svg><input autofocus type="search" name="q" placeholder="Brand or ingredient" aria-label="Product search"></label>
         <button class="button">Search <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
       </form>
       <p>Browse by therapeutic area</p><div class="quick"><a class="" href="antiInfective.html">Anti-infectives</a>
@@ -99,7 +190,7 @@
   <main id="content"><section class="wrap block catalogue">
       <a class="text-link back" href="products.html">All products<svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><div class="intro"><p class="kicker">Therapeutic area</p><h1>Bone health</h1></div>
       <div class="filters">
-        <label class="field"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.1 5.4L21 21"/></svg><input type="search" aria-label="Search by brand or ingredient" placeholder="Search by brand or ingredient"></label>
+        <label class="field"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.1 5.4L21 21"/></svg><input type="search" aria-label="Search by brand or ingredient" placeholder="Brand or ingredient"></label>
         
         <button class="plain reset" hidden>Clear filters</button>
       </div>

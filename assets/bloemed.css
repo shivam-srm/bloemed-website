@@ -64,6 +64,26 @@ header {position:sticky;top:0;z-index:10;background:white;border-bottom:1px soli
 /* Align the molecule with the original 1012 × 457 logo, independently of display size. */
 .brand-molecule {position:absolute;left:65.61%;top:-2.6%;width:25.69%;height:auto;overflow:visible;pointer-events:none}
 .brand-molecule :is(g,.brand-core) {transform-box:view-box;transform-origin:48.46% 49.59%}
+.preloader {
+  position:fixed;inset:0;z-index:99;display:grid;place-items:center;align-content:center;
+  gap:22px;background:white;pointer-events:none;transition:opacity .24s ease;
+}
+.preloader.leaving {opacity:0}
+.loader-mark {position:relative;width:min(56vw,244px);animation:mark-in .42s ease-out}
+.loader-mark img {display:block;width:100%;height:auto}
+.loader-trace {width:min(46vw,200px);color:var(--red)}
+.trace-line {stroke-dasharray:1;animation:trace .92s ease-in-out infinite}
+@keyframes trace {
+  from {stroke-dashoffset:1}
+  65% {stroke-dashoffset:0}
+  to {stroke-dashoffset:-1}
+}
+@keyframes mark-in {from {opacity:.25;transform:translateY(6px) scale(.96)}}
+@media (prefers-reduced-motion:no-preference) {
+  .preloader:not([hidden],.leaving) ~ main :is(.copy *, .hero-art, .orbit, .arrive) {
+    animation-play-state:paused!important;
+  }
+}
 nav ul {display:flex;align-items:center;list-style:none;gap:clamp(21px,2.4vw,42px);padding:0;font-size:15px;font-weight:600}
 nav li {position:relative}
 nav li>a,nav summary {display:flex;align-items:center;gap:6px;padding-block:15px}

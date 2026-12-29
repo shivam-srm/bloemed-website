@@ -22,7 +22,7 @@ jobs:
       - name: Verify checked-in pages
         run: |
           node src/build.mjs
-          git diff --exit-code -- '*.html' 404.shtml
+          git diff --exit-code -- '*.html' 404.shtml robots.txt sitemap.xml
       - uses: actions/upload-artifact@v6
         if: always()
         with:

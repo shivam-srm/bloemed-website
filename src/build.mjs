@@ -1,5 +1,45 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
+// Inline this before the page content so a slow script cannot hold up dismissal.
+function showPreloader() {
+  const loader = document.querySelector('.preloader')
+  const navigation = performance.getEntriesByType('navigation')[0]
+  const internal = document.referrer && new URL(document.referrer).origin === location.origin
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let paused = false
+  try { paused = localStorage.getItem('bloemed-motion') === 'off' } catch {}
+  if (paused || reduced.matches || location.hash || navigation?.type === 'back_forward' ||
+      (internal && navigation?.type !== 'reload')) {
+    loader.remove()
+    return
+  }
+
+  const start = performance.now()
+  const listeners = new AbortController()
+  const options = {signal:listeners.signal, once:true, passive:true}
+  function dismiss() {
+    if (listeners.signal.aborted) return
+    listeners.abort()
+    clearTimeout(limit)
+    loader.classList.add('leaving')
+    setTimeout(() => loader.remove(), 260)
+  }
+  const limit = setTimeout(dismiss, 1650)
+  for (const event of ['keydown','pointerdown','wheel']) {
+    window.addEventListener(event, dismiss, options)
+  }
+  window.addEventListener('pagehide', () => loader.remove(), options)
+  reduced.addEventListener('change', dismiss, options)
+  document.addEventListener('DOMContentLoaded', async () => {
+    const images = document.querySelectorAll('.preloader img, .hero-art')
+    await Promise.allSettled([...images].map(img => img.decode()))
+    if (!listeners.signal.aborted) {
+      setTimeout(dismiss, Math.max(0, 850 - (performance.now() - start)))
+    }
+  }, options)
+  loader.hidden = false
+}
+
 function icon(key,cls='') {
   const paths={
     arrow:'M4 12h16m-7-7 7 7-7 7',
@@ -35,6 +75,9 @@ function therapyIcon(key) {
 }
 
 function buildPages({categories,products},icon,therapyIcon,copy) {
+  const origin = new URL(process.env.SITE_URL || 'https://bloemed-website.vercel.app').origin
+  const previewImage = origin + '/assets/bloemed-preview.jpg'
+  const urls = []
   const {about,leader,pharma,nutrition,careers,contact} = copy
   const files={}
   const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -47,6 +90,18 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   const action=(slug,label,cls='button')=>link(slug,label+icon('arrow'),cls)
   const kicker=label=>`<p class="kicker">${label}</p>`
   const molecule=readFileSync(new URL('../assets/bloemed-molecule.svg', import.meta.url),'utf8')
+  const preloader=`<div class="preloader" aria-hidden="true" hidden>
+    <div class="loader-mark">
+      <img src="assets/bloemed-wordmark.webp" alt="" width="1866" height="843">
+      ${molecule}
+    </div>
+    <svg class="loader-trace" viewBox="0 0 240 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <defs><path id="heartbeat" pathLength="1" d="M2 23H82L92 15 101 27 112 3 123 41 134 16 142 23H238"/></defs>
+      <use href="#heartbeat" opacity=".13"/>
+      <use href="#heartbeat" class="trace-line"/>
+    </svg>
+  </div>
+  <script>(${showPreloader})()</script>`
   const logo=`<a href="index.html" class="brand" aria-label="${name} home">
     <img src="assets/bloemed-wordmark.webp" alt="Bloemed Pharmaceuticals Private Limited" width="1866" height="843">
     ${molecule}</a>`
@@ -95,7 +150,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
       <button type="button" aria-label="Close search" class="circle close">${icon('close')}</button>
       <h2 id="find-title">Find a product</h2>
       <form action="products.html" role="search">
-        <label class="field">${icon('search')}<input autofocus type="search" name="q" placeholder="Search by brand or ingredient" aria-label="Product search"></label>
+        <label class="field">${icon('search')}<input autofocus type="search" name="q" placeholder="Brand or ingredient" aria-label="Product search"></label>
         <button class="button">Search ${icon('arrow')}</button>
       </form>
       <p>Browse by therapeutic area</p><div class="quick">${areasLinks}</div>
@@ -103,7 +158,9 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   }
   function page(slug,title,desc,body) {
     const home=slug==='index'
-    const headline=esc(home?name+' Private Limited':title+' | '+name)
+    const headline=esc(home?name+' | '+copy.tagline:title+' | '+name)
+    const url=origin+'/'+(home?'':slug+'.html')
+    urls.push(url)
     files[slug+'.html']=`<!doctype html>
 <html lang="en-IN">
 <head>
@@ -111,16 +168,35 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${headline}</title>
   <meta name="description" content="${esc(desc)}">
-  <link rel="canonical" href="https://www.bloemed.com/${home?'':slug+'.html'}">
+  <link rel="canonical" href="${url}">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="${name}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${headline}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:image" content="${previewImage}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${name} — ${esc(copy.tagline)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${headline}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${previewImage}">
+  <meta name="twitter:image:alt" content="${name} — ${esc(copy.tagline)}">
   <link rel="icon" href="assets/bloemed-molecule.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/bloemed-wordmark.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/bloemed.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/bloemed.css?v=3">
   <script src="assets/bloemed.js" defer></script>
-  <script src="assets/motion.js" defer></script>
+  <script src="assets/motion.js?v=2" defer></script>
 </head>
 <body>
+  ${preloader}
   <a class="skip" href="#content">Skip to content</a>
   ${header(slug)}
   <main id="content">${body}</main>
@@ -149,7 +225,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
       <p>${esc(leader[0])}</p>
       ${action('management','Read More','text-link')}</div>
     </section>`
-  page('index','Home',slides[0][3],`
+  page('index','Home',`Explore Bloemed Pharmaceuticals’ medicines and nutraceuticals across ${areas.length} therapeutic areas, from bone health to respiratory care.`,`
     <section class="hero" aria-label="About Bloemed" aria-roledescription="carousel">
       <div aria-live="polite" aria-atomic="true">
       ${slides.map(([tag,a,b,desc,url,cta,url2,cta2,pic],i)=>`<div class="slide"${i?' hidden':''}>
@@ -184,7 +260,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   ).join('')}</div>`
   const parts=text=>text.split(/: (.*)/).slice(0,2)
   const purpose=[2,4].map(i=>[esc(about[i]),esc(about[i+1])])
-  page('about','About Bloemed',about[1].split('. ')[0]+'.',
+  page('about','About Bloemed','Learn about Bloemed Pharmaceuticals, founded in 2021, and its approach to research, manufacturing, quality and patient care.',
     feature(about[0],'About Bloemed',about[1],'lab',action('products','Product Portfolio'))+
     points(name,'Our Mission &amp; Vision',purpose)+
     `<section class="tint"><div class="wrap split block points"><div>${kicker(about[0])}<h2>${esc(about[6])}</h2></div>
@@ -195,16 +271,16 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
       <p>${esc(about[15].split('list... ')[1])}</p>${action('products','Product list','text-link')}</div>
       <div>${[16,18,20,22,24].map(i=>`<article><h3>${esc(about[i])}</h3><p>${esc(about[i+1])}</p></article>`).join('')}</div>
     </section><div class="tint">${leadership}</div>`+contactStrip)
-  page('management','Management',leader[0].split('. ')[0]+'.',`
+  page('management','Management','Meet Rajeev Srivastava, founder, CEO and Chief Marketing Officer of Bloemed Pharmaceuticals, and explore his career in pharmaceutical sales and marketing.',`
     <section class="tint"><div class="wrap split block profile"><img class="portrait" src="image/team-2.jpg" alt="Rajeev Srivastava">
       <div>${intro('Management','Rajeev Srivastava')}
       <h3>Founder, CEO &amp; Chief Marketing Officer</h3>
       <p>${esc(leader[0])}</p><p>${esc(leader[1])}</p></div></div></section>${prose(leader.slice(2))}${contactStrip}`)
-  page('domesticpharmaceuticals','Domestic Pharmaceuticals',copy.pharmaceuticals,
+  page('domesticpharmaceuticals','Domestic Pharmaceuticals','Explore Bloemed’s domestic pharmaceutical formulations, including anti-infectives, dermatology, gastroenterology and paediatric products.',
     feature('Our Business','Domestic Pharmaceuticals',pharma[0],'capsule',action('products','Product Portfolio'))+
     `<section class="wrap block split points"><div>${kicker(name)}<h2>Therapeutic areas</h2><p>${esc(pharma[1])}</p></div>
       ${disclosures(pharma.slice(2,12).map(parts))}</section><div class="tint">${prose(pharma.slice(12))}</div>`+areaSection+contactStrip)
-  page('domesticnutraceuticals','Domestic Nutraceuticals',copy.nutraceuticals,
+  page('domesticnutraceuticals','Domestic Nutraceuticals','Learn about Bloemed’s nutraceutical formulations, including vitamins, minerals and specialised dietary supplements for different nutritional needs.',
     feature('Our Business','Domestic Nutraceuticals',nutrition[0],'leaf',action('products','Product Portfolio'))+
     `<section class="wrap block split points"><div>${kicker(name)}<h2>Nutraceutical Formulations</h2>
       <p>${esc(nutrition[1])}</p><p>${esc(nutrition[2])}</p></div>
@@ -222,11 +298,14 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
           <a class="text-link" href="contact.html?product=${encodeURIComponent(name)}">Enquire about ${esc(name)} ${icon('arrow')}</a></div>
         </div>
       </details>`).join('\n')
-    const desc=all?copy.portfolio:title+' | '+name+' Private Limited'
+    const examples=records.slice(0,3).map(p=>p.name).join(', ')
+    const desc=all
+      ? 'Search the Bloemed product catalogue by brand, ingredient or therapeutic area. View formulations and contact our team about specific products.'
+      : `Explore Bloemed’s ${title.toLowerCase()} portfolio (${examples}). Contact our team for product information and availability.`
     page(category||'products',title,desc,`<section class="wrap block catalogue">
-      ${all?intro(name,title,desc):action('products','All products','text-link back')+intro('Therapeutic area',title)}
+      ${all?intro(name,title,copy.portfolio):action('products','All products','text-link back')+intro('Therapeutic area',title)}
       <div class="filters">
-        <label class="field">${icon('search')}<input type="search" aria-label="Search by brand or ingredient" placeholder="Search by brand or ingredient"></label>
+        <label class="field">${icon('search')}<input type="search" aria-label="Search by brand or ingredient" placeholder="Brand or ingredient"></label>
         ${all?`<select aria-label="Therapeutic area"><option value="">All therapeutic areas</option>${areas.map(([slug,label])=>`<option value="${slug}">${esc(label)}</option>`).join('')}</select>`:''}
         <button class="plain reset" hidden>Clear filters</button>
       </div>
@@ -251,7 +330,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
     <button class="button" type="submit">${jobs?'Submit application':'Send message'}${icon('arrow')}</button>
     <div class="feedback" role="status"></div>
   </form>`
-  page('contact','Contact us',contact[1]+' | '+name,`
+  page('contact','Contact us','Contact Bloemed Pharmaceuticals in Ahmedabad, Gujarat. Find our office, call +91 7985656616 or email info@bloemed.com for product enquiries.',`
     <section class="tint"><div class="wrap split block forms">
       <div>${intro(contact[0],contact[1])}
         <div class="contact-info">
@@ -261,7 +340,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
       </div>${form(false)}
     </div></section>
     <iframe src="${map}&amp;z=15&amp;output=embed" title="Bloemed office in Ahmedabad" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`)
-  page('careers','Careers',careers[2],`
+  page('careers','Careers','Explore careers at Bloemed Pharmaceuticals and submit your résumé for medical representative, business management or product management roles.',`
     <section class="tint"><div class="wrap split block forms">
       <div>${intro(careers[0],careers[1],careers[2])}
         <div class="benefits">${[3,5,7].map(i=>`<article><h3>${careers[i]}</h3><p>${esc(careers[i+1])}</p></article>`).join('')}</div>
@@ -270,6 +349,9 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
     </div></section>`)
   files['home.html']='<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>Bloemed Pharmaceuticals</title><a href="index.html">Visit Bloemed Pharmaceuticals</a></html>\n'
   files['404.shtml']='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Bloemed</title><link rel="stylesheet" href="/assets/bloemed.css"></head><body><main class="wrap block"><p class="kicker">Bloemed Pharmaceuticals</p><h1>Page not found</h1><p>We could not find the page you requested.</p><div class="actions"><a class="button" href="/index.html">Home</a><a class="button outline" href="/products.html">Browse products</a></div></main></body></html>\n'
+  files['sitemap.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+    urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')+'\n</urlset>\n'
+  files['robots.txt'] = `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`
   return files
 }
 

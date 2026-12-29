@@ -32,8 +32,9 @@
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        if (enabled) entry.target.classList.add('arrive')
+        if (!entry.isIntersecting || entry.intersectionRatio < .06) continue
+        // CSS gates motion so items first seen while paused can animate on resume.
+        entry.target.classList.add('arrive')
         reveal.unobserve(entry.target)
       }
     }, {threshold:0.06})
