@@ -1,0 +1,27 @@
+name: Browser checks
+on:
+  push:
+    branches: [redesign/bloemed]
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser driver
+        run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1
+      - name: Verify pages in Chrome
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /dev/null 2>&1 &
+          export CHROME_PATH=$(which google-chrome)
+          node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: screenshots/*.jpg
+          retention-days: 7
