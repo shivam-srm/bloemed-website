@@ -10,7 +10,7 @@ Run `python3 -m http.server 4173 --bind 127.0.0.1` from the repository root and 
 - Maintain therapy categories and product records in `src/catalog.json`. Each product belongs to a category by slug. An empty `info` array displays a contact prompt.
 - Run `node src/build.mjs` with Node 20 or newer and commit the regenerated pages. The generator has no package dependencies.
 - Styles and interactions live in `assets/bloemed.css` and `assets/bloemed.js`.
-- The original Bloemed logo, founder portrait and product photographs come from the repository. The generated capsule, lab and nutrition imagery is illustrative.
+- The logo combines a shadow-free wordmark derived from the original JPEG and an animated SVG of the original molecule. The founder portrait and product photographs come from the repository. The generated capsule, lab and nutrition imagery is illustrative.
 
 ## Animation
 

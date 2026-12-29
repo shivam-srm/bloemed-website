@@ -46,8 +46,10 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   const link=(slug,label,cls='')=>`<a class="${cls}" href="${slug}.html">${label}</a>`
   const action=(slug,label,cls='button')=>link(slug,label+icon('arrow'),cls)
   const kicker=label=>`<p class="kicker">${label}</p>`
+  const molecule=readFileSync(new URL('../assets/bloemed-molecule.svg', import.meta.url),'utf8')
   const logo=`<a href="index.html" class="brand" aria-label="${name} home">
-    <img src="image/IMG-20240508-WA0000.jpg" alt="Bloemed Pharmaceuticals Private Limited" width="1012" height="457"></a>`
+    <img src="assets/bloemed-wordmark.webp" alt="Bloemed Pharmaceuticals Private Limited" width="1866" height="843">
+    ${molecule}</a>`
   const areas=Object.entries(categories)
   const areasLinks=areas.map(([slug,label])=>link(slug,esc(label))).join('\n')
   const company=link('about','About Bloemed')+link('management','Management')
@@ -110,11 +112,11 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   <title>${headline}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="https://www.bloemed.com/${home?'':slug+'.html'}">
-  <link rel="icon" href="image/IMG-20240508-WA0000.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/bloemed-molecule.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/bloemed.css">
+  <link rel="stylesheet" href="assets/bloemed.css?v=2">
   <script src="assets/bloemed.js" defer></script>
   <script src="assets/motion.js" defer></script>
 </head>

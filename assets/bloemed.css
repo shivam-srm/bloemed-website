@@ -59,8 +59,11 @@ p+.text-link,.intro+.button {margin-top:28px}
 .arrows {gap:10px}
 header {position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid #101e370d}
 .top {height:var(--header);justify-content:space-between;gap:24px}
-.brand {display:inline-flex;flex:none}
+.brand {position:relative;display:inline-flex;flex:none}
 .brand img {display:block;width:160px;height:auto}
+/* Align the molecule with the original 1012 × 457 logo, independently of display size. */
+.brand-molecule {position:absolute;left:65.61%;top:-2.6%;width:25.69%;height:auto;overflow:visible;pointer-events:none}
+.brand-molecule :is(g,.brand-core) {transform-box:view-box;transform-origin:48.46% 49.59%}
 nav ul {display:flex;align-items:center;list-style:none;gap:clamp(21px,2.4vw,42px);padding:0;font-size:15px;font-weight:600}
 nav li {position:relative}
 nav li>a,nav summary {display:flex;align-items:center;gap:6px;padding-block:15px}
@@ -333,7 +336,26 @@ iframe {display:block;width:100%;height:370px;border:0}
 @keyframes focus-in {from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}
 @keyframes grow {from{transform:scaleX(.08)}to{transform:scaleX(1)}}
 @keyframes draw-icon {from{stroke-dashoffset:290}to{stroke-dashoffset:0}}
+@keyframes brand-float {
+  0%,100% {transform:rotate(-4deg)}
+  50% {transform:translateY(-12px) rotate(5deg)}
+}
+@keyframes brand-swing {
+  0%,100% {transform:rotate(-8deg)}
+  50% {transform:rotate(8deg)}
+}
+@keyframes brand-pulse {
+  0%,50%,100% {transform:scale(1)}
+  18% {transform:scale(1.2)}
+  32% {transform:scale(.96)}
+}
 @media (prefers-reduced-motion:no-preference) {
+  html:not(.still) .brand-bonds {animation:brand-float 4.8s ease-in-out infinite}
+  html:not(.still) .brand-arm {animation:brand-swing 3.6s ease-in-out infinite}
+  html:not(.still) .brand-arm:nth-child(2) {animation-delay:-1.8s}
+  html:not(.still) .brand-core {animation:brand-pulse 3.6s ease-in-out infinite}
+  .brand-molecule {transition:scale .35s ease}
+  html:not(.still) .brand:is(:hover,:focus-visible) .brand-molecule {scale:1.08}
   :root {--ease:cubic-bezier(.19,1,.22,1)}
   html:not(.still) .copy .line>span {animation:line-in .8s var(--ease) backwards}
   .copy .line:nth-child(2)>span {animation-delay:.105s!important}
