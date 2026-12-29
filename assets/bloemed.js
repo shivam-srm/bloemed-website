@@ -5,7 +5,7 @@ const all = selector => [...document.querySelectorAll(selector)]
 const menu = one('.mobile')
 const nav = one('#navigation')
 const groups = all('.nav-group')
-const dialog = one('dialog')
+const dialog = one('dialog[aria-labelledby="find-title"]')
 function collapse(except) {
   for (const group of groups) if (group !== except) group.open = false
 }
@@ -24,7 +24,7 @@ for (const event of ['click', 'focusin']) {
   })
 }
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape' || dialog.open) return
+  if (e.key !== 'Escape' || one('dialog[open]')) return
   const active = groups.find(group => group.open)
   if (active) {
     collapse()
@@ -42,10 +42,14 @@ menu.addEventListener('keydown', e => {
 })
 matchMedia('(max-width: 1020px)').addEventListener('change', () => setMenu(false))
 one('[data-search]').addEventListener('click', () => dialog.showModal())
-one('.close').addEventListener('click', () => dialog.close())
-dialog.addEventListener('click', e => {
-  if (e.target === dialog && !dialog.matches(':hover')) dialog.close()
-})
+for (const popup of all('dialog')) {
+  popup.querySelector('.close').addEventListener('click', () => popup.close())
+  popup.addEventListener('click', e => {
+    if (e.target !== popup) return
+    const box = popup.getBoundingClientRect()
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) popup.close()
+  })
+}
 
 const slides = all('.slide')
 let index = 0
@@ -72,6 +76,25 @@ for (const btn of all('[data-rail]')) {
 }
 const params = new URLSearchParams(location.search)
 if (one('.catalogue')) {
+  const viewer = one('.pack-view')
+  const frame = viewer.querySelector('.pack-frame')
+  function zoom(on) {
+    frame.classList.toggle('zoomed',on)
+    viewer.querySelector('.pack-zoom span').textContent = on ? 'Zoom out' : 'Zoom in'
+    frame.scrollTo((frame.scrollWidth-frame.clientWidth)/2,(frame.scrollHeight-frame.clientHeight)/2)
+  }
+  for (const target of [frame.querySelector('img'), viewer.querySelector('.pack-zoom')]) {
+    target.addEventListener('click', () => zoom(!frame.classList.contains('zoomed')))
+  }
+  one('.listing').addEventListener('click', event => {
+    const link = event.target.closest('.pack')
+    if (!link || !viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    viewer.querySelector('h2').textContent = link.querySelector('img').alt
+    viewer.querySelector('img').src = link.href
+    viewer.showModal()
+    zoom(false)
+  })
   const search = one('.filters input')
   const area = one('.filters select')
   const reset = one('.reset')

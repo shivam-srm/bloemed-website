@@ -8,24 +8,39 @@
   function updateMotion(value) {
     enabled = value
     root.classList.toggle('still', !enabled)
+    root.classList.toggle('motion-on', enabled)
     toggles.forEach(button => {
-      const label = enabled ? 'Pause animation' : 'Play animation'
-      button.hidden = media.matches
+      const label = enabled ? 'Pause animations' : 'Play animations'
+      button.hidden = false
       button.title = label
       button.setAttribute('aria-label',label)
+      button.querySelector('span').textContent = label
     })
     schedule()
   }
+  // A normal Play click must not override a later change to Reduce Motion.
+  let choice
+  function remember(value) {
+    choice = value
+    try { localStorage.setItem('bloemed-motion', value) } catch {}
+  }
   function preference() {
-    let paused = false
-    try { paused = localStorage.getItem('bloemed-motion') === 'off' } catch {}
-    updateMotion(!media.matches && !paused)
+    try { choice = localStorage.getItem('bloemed-motion') } catch {}
+    updateMotion(media.matches ? choice === 'allow-reduced' : choice !== 'off')
   }
   toggles.forEach(button => button.addEventListener('click', () => {
+    remember(enabled ? 'off' : media.matches ? 'allow-reduced' : 'on')
     updateMotion(!enabled)
-    try { localStorage.setItem('bloemed-motion', enabled ? 'on' : 'off') } catch {}
   }))
-  media.addEventListener('change', preference)
+  function systemChanged() {
+    if (choice === 'allow-reduced') remember('on')
+    preference()
+  }
+  if (media.addEventListener) media.addEventListener('change', systemChanged)
+  else media.addListener(systemChanged)
+  window.addEventListener('storage',event=>{
+    if (event.key === 'bloemed-motion') preference()
+  })
   preference()
 
   // Mark an element only as it enters the viewport, keeping unobserved content readable.
@@ -159,7 +174,7 @@
     }
     const objects = [], prev = []
     for(let i=-36;i<=36;i++) {
-      const u = i/54, angle = u*11.5 + t*.68 + x*1.35
+      const u = i/54, angle = u*11.5 + t*.95 + x*1.35
       let first
       for(let j=0;j<2;j++) {
         const theta = angle+PI*j
@@ -244,6 +259,19 @@
   if (window.ResizeObserver && window.IntersectionObserver) {
     attach('.orbit',orbit)
     attach('.helix canvas',helix)
-    document.addEventListener('visibilitychange',schedule)
+    // Safari can discard the pending frame while a tab is suspended.
+    function restart() {
+      cancelAnimationFrame(frame)
+      frame = 0
+      last = performance.now()
+      schedule()
+    }
+    document.addEventListener('visibilitychange',restart)
+    window.addEventListener('pageshow',event=>{
+      if (event.persisted) {
+        preference()
+        restart()
+      }
+    })
   }
 })()

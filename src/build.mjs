@@ -58,6 +58,7 @@ function icon(key,cls='') {
 
 function therapyIcon(key) {
   const art={
+    nutraceuticals:'M6 42 32 16M12 36C-1 13 23 9 42 5c0 21-3 39-30 31ZM22 26V16m0 10h10',
     antiInfective:'M24 4 42 11v10q0 15-18 23Q6 36 6 21V11Zm-3 10h6v6h6v6h-6v6h-6v-6h-6v-6h6Z',
     bonehealth:'M29 10a6 6 0 1 1 12 1 6 6 0 1 1-2 12l-3-1-14 14 1 3a6 6 0 1 1-12-2 6 6 0 1 1 1-12l14-14Z',
     dermatology:'M4 19q6-6 12 0t12 0 12 0l4 3M4 27q6-6 12 0t12 0 12 0l4 3M4 35q6-6 12 0t12 0 12 0l4 3M14 7q8 3 8 14M27 10l4-5M6 11h3',
@@ -109,7 +110,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   const areasLinks=areas.map(([slug,label])=>link(slug,esc(label))).join('\n')
   const company=link('about','About Bloemed')+link('management','Management')
   const business=link('domesticpharmaceuticals','Pharmaceuticals')+link('domesticnutraceuticals','Nutraceuticals')
-  const motionButton=`<button type="button" class="circle motion-toggle" hidden aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>`
+  const motionButton=`<button type="button" class="circle motion-toggle" hidden>${icon('pause')}${icon('play')}<span></span></button>`
   const footer=`<footer><div class="wrap">
     <div class="footer-grid">
       <div>${logo}<p>${name} Private Limited<br>${address}</p></div>
@@ -191,9 +192,9 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="assets/bloemed.css?v=3">
-  <script src="assets/bloemed.js" defer></script>
-  <script src="assets/motion.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/bloemed.css?v=4">
+  <script src="assets/bloemed.js?v=2" defer></script>
+  <script src="assets/motion.js?v=3" defer></script>
 </head>
 <body>
   ${preloader}
@@ -239,8 +240,8 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
       <div class="wrap slider-bar">${controls('slide','slide')}<span class="progress"><b>01</b><i></i>03</span>${motionButton}</div>
     </section>
     ${areaSection}
-    <section class="science"><div class="wrap split block">
-      <div class="helix"><canvas aria-hidden="true"></canvas></div><div>${kicker('About Us')}<h2>About Bloemed</h2>
+    <section class="science" id="science"><div class="wrap split block">
+      <div class="helix"><canvas aria-hidden="true"></canvas>${motionButton}</div><div>${kicker('About Us')}<h2>About Bloemed</h2>
       <p>${esc(about[1])}</p>
       ${action('about','Read More','text-link')}</div>
     </div></section>
@@ -281,7 +282,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
     `<section class="wrap block split points"><div>${kicker(name)}<h2>Therapeutic areas</h2><p>${esc(pharma[1])}</p></div>
       ${disclosures(pharma.slice(2,12).map(parts))}</section><div class="tint">${prose(pharma.slice(12))}</div>`+areaSection+contactStrip)
   page('domesticnutraceuticals','Domestic Nutraceuticals','Learn about Bloemed’s nutraceutical formulations, including vitamins, minerals and specialised dietary supplements for different nutritional needs.',
-    feature('Our Business','Domestic Nutraceuticals',nutrition[0],'leaf',action('products','Product Portfolio'))+
+    feature('Our Business','Domestic Nutraceuticals',nutrition[0],'leaf',action('nutraceuticals','View Nutraceuticals'))+
     `<section class="wrap block split points"><div>${kicker(name)}<h2>Nutraceutical Formulations</h2>
       <p>${esc(nutrition[1])}</p><p>${esc(nutrition[2])}</p></div>
       <div>${nutrition.slice(3).map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`+contactStrip)
@@ -289,11 +290,14 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
     const all=!category
     const title=all?'Our products':categories[category]
     const records=products.filter(p=>all||p.slug===category)
-    const rows=records.map(({slug,name,img,info})=>`
+    const rows=records.map(({slug,name,img,alternate,info})=>`
       <details class="product" data-area="${slug}">
-        <summary>${therapyIcon(slug)}<span>${esc(name)}</span><small>${esc(categories[slug])}</small>${icon('plus')}</summary>
+        <summary>${img?`<img class="thumb" src="${esc(img)}" alt="" loading="lazy" decoding="async">`:therapyIcon(slug)}<span>${esc(name)}</span><small>${esc(categories[slug])}</small>${icon('plus')}</summary>
         <div class="details">
-          ${img?`<img src="${img}" alt="${esc(name)} product image" loading="lazy">`:''}
+          ${img?`<div class="packs">${[img,alternate].filter(Boolean).map((src,i)=>`
+            <a class="pack" href="${esc(src)}" aria-label="Enlarge ${esc(name)} photo${alternate?' '+(i+1):''}">
+              <img src="${esc(src)}" alt="${esc(name)}${i?' alternate view':''}" loading="lazy">${icon('search')}
+            </a>`).join('')}</div>`:''}
           <div>${info.length?`<h3>Formulation</h3><ul>${info.map(line=>`<li>${esc(line)}</li>`).join('')}</ul>`:'<p>Contact Bloemed for the current formulation and pack information.</p>'}
           <a class="text-link" href="contact.html?product=${encodeURIComponent(name)}">Enquire about ${esc(name)} ${icon('arrow')}</a></div>
         </div>
@@ -312,6 +316,12 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
       <p class="count" role="status">${records.length} ${records.length===1?'entry':'entries'}</p>
       <div class="empty" hidden><h2>No matching products</h2><p>Try a shorter name or check the spelling.</p>${action('products','Browse all products','text-link')}</div>
       <div class="listing">${rows}</div>
+      <dialog class="pack-view" aria-labelledby="pack-title">
+        <button type="button" class="circle close" aria-label="Close photo">${icon('close')}</button>
+        <h2 id="pack-title"></h2>
+        <div class="pack-frame" tabindex="0" role="region" aria-label="Product photo"><img alt=""></div>
+        <button type="button" class="text-link pack-zoom">${icon('search')}<span>Zoom in</span></button>
+      </dialog>
       <p class="note">Confirm product details with Bloemed Pharmaceuticals. Consult a qualified healthcare professional for medical advice.</p>
     </section>${contactStrip}`)
   }

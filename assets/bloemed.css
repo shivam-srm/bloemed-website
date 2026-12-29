@@ -186,14 +186,26 @@ dialog p,.count,.note {font-size:14px}
 .listing {margin:14px 0 24px}
 .product {border-top:1px solid var(--line)}
 .product:last-of-type {border-bottom:1px solid var(--line)}
-.product summary {display:grid;grid-template-columns:42px 1fr 25% 32px;gap:20px;align-items:center;padding:23px 10px;font-size:clamp(19px,1.6vw,26px);font-weight:600;letter-spacing:-.025em}
+.product summary {display:grid;grid-template-columns:82px 1fr 25% 32px;gap:20px;align-items:center;padding:14px 10px;font-size:clamp(19px,1.6vw,26px);font-weight:600;letter-spacing:-.025em}
+.product .thumb {display:block;width:100%;height:74px;object-fit:contain;border-radius:8px}
+.product summary span {overflow-wrap:anywhere}
 .product small {font-size:15px;color:var(--muted);font-weight:450;letter-spacing:0}
-.product .therapy-icon {width:36px;height:36px}
+.product .therapy-icon {width:36px;height:36px;justify-self:center;color:var(--muted)}
 .product summary .icon {width:22px}
 .product[open] summary {color:var(--red)}
 .product[open] summary .icon {transform:rotate(45deg)}
 .details {padding:12px 6% 38px;display:flex;gap:42px;align-items:center}
-.details img {width:min(28%,240px);height:175px;object-fit:contain}
+.packs {display:flex;gap:10px;flex:none;width:min(36%,340px)}
+.pack {display:block;position:relative;flex:1;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in}
+.pack:hover {border-color:var(--red)}
+.pack img {display:block;width:100%;height:230px;object-fit:contain}
+.pack .icon {position:absolute;bottom:8px;right:8px;padding:7px;width:34px;height:34px;background:#fffffff0;border:1px solid var(--line);border-radius:50%}
+.pack-view {width:min(94%,850px)}
+.pack-view h2 {margin:0 50px 20px 0;font-size:clamp(20px,4vw,28px);min-height:42px;display:flex;align-items:center}
+.pack-frame {overflow:auto;overscroll-behavior:contain;max-height:56dvh}
+.pack-frame img {display:block;width:100%;height:auto;max-height:56dvh;object-fit:contain;cursor:zoom-in}
+.pack-frame.zoomed img {width:200%;max-height:none;cursor:zoom-out}
+.pack-zoom {margin:14px auto 0;min-height:44px}
 .details h3 {font-size:18px}
 .details ul {margin-top:12px;padding-inline-start:20px;color:var(--muted)}
 .details .text-link {margin-top:20px}
@@ -304,12 +316,13 @@ iframe {display:block;width:100%;height:370px;border:0}
   dialog .close {top:22px;right:20px}
   dialog form,.filters {align-items:stretch;flex-direction:column;gap:12px;margin:26px 0 18px}
   .quick a {font-size:13px;padding:10px}
-  .product summary {grid-template-columns:32px 1fr 26px;gap:3px 13px;padding:18px 0;font-size:19px}
-  .product .therapy-icon {width:30px;grid-row:span 2}
+  .product summary {grid-template-columns:58px 1fr 24px;gap:3px 12px;padding:14px 0;font-size:18px;line-height:1.3}
+  .product .therapy-icon {width:30px}
+  .product .thumb,.product .therapy-icon {height:56px;grid-row:span 2}
   .product small {grid-column:2;font-size:13px}
   .product summary .icon {grid-column:3;grid-row:1/3}
   .details {align-items:start;flex-direction:column;gap:18px;padding:6px 0 24px}
-  .details img {width:100%}
+  .packs {width:100%}
   .panel {padding:24px 18px}
 }
 @media (max-width:480px) {
@@ -331,7 +344,7 @@ iframe {display:block;width:100%;height:370px;border:0}
   .dropdown.products,.quick {grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html:not(.motion-on) *,html:not(.motion-on) *::before,html:not(.motion-on) *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
 /* Three-dimensional science illustrations and motion */
@@ -342,7 +355,8 @@ iframe {display:block;width:100%;height:370px;border:0}
 .copy .line,.copy .line>span {display:block}
 .copy .line {clip-path:inset(-15% -8% -22% -4%)}
 .motion-toggle .icon {height:16px;width:16px;stroke-width:2.6}
-.still .motion-toggle .icon:first-child,html:not(.still) .motion-toggle .icon:last-child {display:none}
+.motion-toggle span,.still .motion-toggle .icon:first-child,html:not(.still) .motion-toggle .icon:nth-child(2) {display:none}
+.still .slider-bar .motion-toggle {background:var(--red);color:white;border-color:var(--red)}
 .fineprint {align-items:center}
 .fineprint .motion-toggle {order:1}
 .science {background:radial-gradient(ellipse at 25% 44%,#1e3c60,transparent 58%),#0c1933;color:white;overflow:hidden}
@@ -351,14 +365,17 @@ iframe {display:block;width:100%;height:370px;border:0}
 .science .text-link .icon,.science .text-link:hover {color:#ff8190}
 .helix {position:relative;aspect-ratio:1.5}
 .helix canvas {width:130%;height:150%;position:absolute;top:-25%;left:-15%;mask-image:radial-gradient(ellipse,#000 44%,transparent 74%);touch-action:pan-y}
+.helix .motion-toggle {position:absolute;bottom:0;right:0;background:#0c1933d9;color:white;border-color:#ffffff66}
+.still .helix .motion-toggle {width:auto;border-radius:24px;gap:7px;padding-inline:15px;background:white;color:var(--navy)}
+.still .helix .motion-toggle span {display:inline;font-size:14px;font-weight:600}
 @keyframes lift {from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes line-in {from{transform:translateY(115%)}to{transform:none}}
 @keyframes focus-in {from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}
 @keyframes grow {from{transform:scaleX(.08)}to{transform:scaleX(1)}}
 @keyframes draw-icon {from{stroke-dashoffset:290}to{stroke-dashoffset:0}}
 @keyframes brand-float {
-  0%,100% {transform:rotate(-4deg)}
-  50% {transform:translateY(-12px) rotate(5deg)}
+  0%,100% {transform:rotate(-7deg)}
+  50% {transform:translateY(-15px) rotate(8deg)}
 }
 @keyframes brand-swing {
   0%,100% {transform:rotate(-8deg)}
@@ -369,11 +386,11 @@ iframe {display:block;width:100%;height:370px;border:0}
   18% {transform:scale(1.2)}
   32% {transform:scale(.96)}
 }
+html.motion-on .brand-bonds {animation:brand-float 3.2s ease-in-out infinite}
+html.motion-on .brand-arm {animation:brand-swing 2.6s ease-in-out infinite}
+html.motion-on .brand-arm:nth-child(2) {animation-delay:-1.3s}
+html.motion-on .brand-core {animation:brand-pulse 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion:no-preference) {
-  html:not(.still) .brand-bonds {animation:brand-float 4.8s ease-in-out infinite}
-  html:not(.still) .brand-arm {animation:brand-swing 3.6s ease-in-out infinite}
-  html:not(.still) .brand-arm:nth-child(2) {animation-delay:-1.8s}
-  html:not(.still) .brand-core {animation:brand-pulse 3.6s ease-in-out infinite}
   .brand-molecule {transition:scale .35s ease}
   html:not(.still) .brand:is(:hover,:focus-visible) .brand-molecule {scale:1.08}
   :root {--ease:cubic-bezier(.19,1,.22,1)}

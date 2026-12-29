@@ -163,13 +163,34 @@ try {
     await page.keyboard.press('Enter')
     await page.waitForURL('**/products.html?q=Ceftriaxone')
     assert.equal(await page.locator('.product:visible').count(),2)
+    if (width === 1440) {
+      const packs = await page.locator('.pack[href^="assets/products/"]').evaluateAll(links => links.map(a=>a.href))
+      assert.equal(new Set(packs).size,32)
+      await page.evaluate(async urls => {
+        for (const url of urls) {
+          const img = new Image()
+          img.src = url
+          await img.decode()
+        }
+      },packs)
+    }
     await el('.filters select').selectOption('urology')
     assert(await el('.empty').isVisible())
     await click('.reset')
     await el('.filters select').selectOption('respiratory')
-    assert.equal(await page.locator('.product:visible').count(),9)
+    assert.equal(await page.locator('.product:visible').count(),10)
+    await el('.filters input').fill('Bilastine')
+    assert.equal(await page.locator('.product:visible').count(),1)
+    assert.match(await el('.product:visible summary').innerText(),/24 FM-BL/)
     await click('.product:visible summary')
     await el('.product[open] img').evaluate(img=>img.decode())
+    await click('.product:visible .pack')
+    await el('.pack-view[open] img').evaluate(img=>img.decode())
+    assert.equal(await el('#pack-title').innerText(),'24 FM-BL Tablets')
+    await click('.pack-zoom')
+    assert(await el('.pack-frame').evaluate(frame=>frame.scrollWidth>frame.clientWidth))
+    await click('.pack-view .close')
+    assert(!await el('.pack-view').isVisible())
     await page.screenshot({path:'screenshots/catalogue-'+width+'.jpg',quality:85})
     await click('.product:visible .text-link')
     await page.waitForURL('**/contact.html?product=*')
