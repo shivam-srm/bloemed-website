@@ -1,7 +1,7 @@
 name: Browser checks
 on:
   push:
-    branches: [redesign/bloemed]
+    branches: [main, redesign/bloemed]
 permissions:
   contents: read
 jobs:
