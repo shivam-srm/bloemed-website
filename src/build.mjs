@@ -7,6 +7,7 @@ function icon(key,cls='') {
     down:'m6 9 6 6 6-6',
     search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.1 5.4L21 21',
     menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M19 5 5 19',
+    pause:'M9 5v14m6-14v14',play:'M7 4v16l12-8Z',
     plus:'M4 12h16m-8-8v16',
     pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0ZM15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z',
     mail:'M2 5h20v14H2zM2 5l10 8L22 5',
@@ -51,6 +52,7 @@ function buildPages({categories,products},icon,therapyIcon) {
   const areasLinks=areas.map(([slug,label])=>link(slug,esc(label))).join('\n')
   const company=link('about','About Bloemed')+link('management','Management')
   const business=link('domesticpharmaceuticals','Pharmaceuticals')+link('domesticnutraceuticals','Nutraceuticals')
+  const motionButton=`<button type="button" class="circle motion-toggle" hidden aria-label="Pause animation" title="Pause animation">${icon('pause')}${icon('play')}</button>`
   const footer=`<footer><div class="wrap">
     <div class="footer-grid">
       <div>${logo}<p>${name} Private Limited<br>${address}</p></div>
@@ -58,7 +60,7 @@ function buildPages({categories,products},icon,therapyIcon) {
       <div><h3>Our business</h3>${business}${link('products','All products')}</div>
       <div><h3>Get in touch</h3>${email}${phone}${link('contact','Contact us')}</div>
     </div>
-    <div class="fineprint"><span>© ${name} Private Limited</span>
+    <div class="fineprint">${motionButton}<span>© ${name} Private Limited</span>
       <a href="https://www.facebook.com/profile.php?id=61556404896538">Facebook ${icon('up')}</a>
       <a href="https://www.linkedin.com/in/devshivang">Developed by Shivam Rai</a>
     </div>
@@ -114,6 +116,7 @@ function buildPages({categories,products},icon,therapyIcon) {
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/bloemed.css">
   <script src="assets/bloemed.js" defer></script>
+  <script src="assets/motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -148,18 +151,18 @@ function buildPages({categories,products},icon,therapyIcon) {
     <section class="hero" aria-label="About Bloemed" aria-roledescription="carousel">
       <div aria-live="polite" aria-atomic="true">
       ${slides.map(([tag,a,b,desc,url,cta,url2,cta2,pic],i)=>`<div class="slide"${i?' hidden':''}>
-        ${i?photo(pic):'<img src="assets/capsule.png" fetchpriority="high" class="hero-art" alt="">'}
+        ${i?photo(pic):'<img src="assets/capsule.png" fetchpriority="high" class="hero-art" alt=""><canvas class="orbit" aria-hidden="true"></canvas>'}
         <div class="wrap"><div class="copy">${kicker(tag)}
-          <h1>${a}<br><span>${b}</span></h1>
+          <h1><span class="line"><span>${a}</span></span><span class="line"><span>${b}</span></span></h1>
           <p class="lead">${desc}</p>
           <div class="actions">${action(url,cta)}${link(url2,cta2,'button outline')}</div>
         </div></div></div>`).join('\n')}
       </div>
-      <div class="wrap slider-bar">${controls('slide','slide')}<span class="progress"><b>01</b><i></i>03</span></div>
+      <div class="wrap slider-bar">${controls('slide','slide')}<span class="progress"><b>01</b><i></i>03</span>${motionButton}</div>
     </section>
     ${areaSection}
-    <section class="tint"><div class="wrap split block">
-      ${photo('lab')}<div>${kicker('About Bloemed')}<h2>Based in Ahmedabad.<br>Focused on patients.</h2>
+    <section class="science"><div class="wrap split block">
+      <div class="helix"><canvas aria-hidden="true"></canvas></div><div>${kicker('About Bloemed')}<h2>Based in Ahmedabad.<br>Focused on patients.</h2>
       <p>We founded Bloemed Pharmaceuticals in 2021 to make quality medicines more affordable. Our team brings together research, manufacturing and distribution for the Indian market.</p>
       ${action('about','Our story','text-link')}</div>
     </div></section>

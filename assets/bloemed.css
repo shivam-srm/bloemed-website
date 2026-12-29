@@ -85,18 +85,17 @@ nav details[open] summary .icon {transform:rotate(180deg)}
   overflow:hidden;
 }
 .slide {min-height:clamp(580px,45vw,720px);display:grid;align-items:center;padding:clamp(60px,5.5vw,88px) 0 clamp(122px,9.5vw,152px)}
-.hero-art,.slide .photo {
+:is(.hero-art,.orbit),.slide .photo {
   position:absolute;right:0;top:0;z-index:-1;height:100%;width:50%;
   object-fit:cover;object-position:center;
   mask-image:linear-gradient(90deg,transparent,#000 24%);
 }
-.hero-art {width:min(50%, 790px);object-fit:cover}
+:is(.hero-art,.orbit) {width:min(50%, 790px);object-fit:cover}
 .slide .photo {width:49%;border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 30%)}
-.copy {width:57%;animation:appear .4s ease-out}
-@keyframes appear {from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.copy {width:57%}
 .copy .kicker {margin-bottom:23px}
 .copy h1 {font-size:clamp(48px,5.55vw,86px);line-height:1.065;letter-spacing:-.065em;font-weight:650;text-wrap:initial}
-.copy h1 span {color:var(--red)}
+.copy h1 .line:last-child {color:var(--red)}
 .copy .lead {max-width:min(92%,520px);margin-top:22px;color:#42546a;text-wrap:pretty}
 .slider-bar {position:absolute;bottom:clamp(32px,3vw,48px);left:50%;transform:translateX(-50%);gap:24px}
 .slider-bar .circle {border-color:#b4c2d3}
@@ -191,7 +190,7 @@ textarea {resize:vertical}
 .contact-info .icon {color:var(--red);margin-top:4px}
 iframe {display:block;width:100%;height:370px;border:0}
 @media (min-width:1600px) {
-  .hero-art {right:calc((100% - 1600px)/2);mask-image:linear-gradient(to right,transparent,#000 22%,#000 92%,transparent)}
+  :is(.hero-art,.orbit) {right:calc((100% - 1600px)/2);mask-image:linear-gradient(to right,transparent,#000 22%,#000 92%,transparent)}
 }
 @media (max-width:1199px) {
   :root {--wrap:90%;--gap:14px}
@@ -215,7 +214,7 @@ iframe {display:block;width:100%;height:370px;border:0}
   nav li {border-top:1px solid var(--line)}
   nav summary {justify-content:space-between}
   .dropdown,.dropdown.products {position:static;transform:none;width:100%;max-height:none;padding:0 0 12px;box-shadow:none;border:none}
-  .hero-art {height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(transparent,#000 13%,#000 90%,transparent);mask-composite:intersect}
+  :is(.hero-art,.orbit) {height:auto;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(transparent,#000 13%,#000 90%,transparent);mask-composite:intersect}
   .slide {min-height:520px;padding:54px 0 118px}
   .copy h1 {font-size:5.8vw}
   .copy .lead {font-size:16px}
@@ -248,11 +247,11 @@ iframe {display:block;width:100%;height:370px;border:0}
   .actions {margin-top:23px;gap:10px}
   .button {font-size:14px;gap:10px;min-height:48px;padding-inline:21px}
   .slide {display:block;padding:38px 0 min(90vw,460px);min-height:auto}
-  .slide .photo,.hero-art {
+  .slide .photo,:is(.hero-art,.orbit) {
     width:min(100vw,530px);height:min(100vw,530px);bottom:max(-6.5vw,-34px);top:auto;right:50%;transform:translateX(50%);
     mask-image:linear-gradient(transparent 6%,#000 22%,#000 86%,transparent 99%);mask-composite:add;
   }
-  .hero-art {width:min(88vw,450px);height:min(88vw,450px);bottom:14px;mask-image:linear-gradient(transparent,#000 17%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 11%,#000 90%,transparent);mask-composite:intersect}
+  :is(.hero-art,.orbit) {width:min(88vw,450px);height:min(88vw,450px);bottom:14px;mask-image:linear-gradient(transparent,#000 17%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 11%,#000 90%,transparent);mask-composite:intersect}
   .slider-bar {bottom:18px;justify-content:space-between;gap:10px}
   .arrows {gap:8px}
   .circle {width:40px;height:40px;background:#ffffffc9}
@@ -309,7 +308,7 @@ iframe {display:block;width:100%;height:370px;border:0}
   .utilities {gap:2px}
   .top {width:94%;gap:4px}
   .mobile,.search-button {width:34px}
-  .hero-art {width:85vw;height:85vw;bottom:23px}
+  :is(.hero-art,.orbit) {width:85vw;height:85vw;bottom:23px}
   .utilities .button {padding-inline:9px;font-size:12px}
   .actions .button {padding-inline:16px;font-size:13px}
   .rail {grid-auto-columns:62%}
@@ -317,4 +316,59 @@ iframe {display:block;width:100%;height:370px;border:0}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Three-dimensional science illustrations and motion */
+.orbit {aspect-ratio:1;pointer-events:none;mask:none;z-index:0}
+.hero .copy,.hero .slider-bar {isolation:isolate}
+.copy h1 {text-wrap:nowrap}
+@media(max-width:340px){.copy h1 {font-size:10.1vw}}
+.copy .line,.copy .line>span {display:block}
+.copy .line {clip-path:inset(-15% -8% -22% -4%)}
+.motion-toggle .icon {height:16px;width:16px;stroke-width:2.6}
+.still .motion-toggle .icon:first-child,html:not(.still) .motion-toggle .icon:last-child {display:none}
+.fineprint {align-items:center}
+.fineprint .motion-toggle {order:1}
+.science {background:radial-gradient(ellipse at 25% 44%,#1e3c60,transparent 58%),#0c1933;color:white;overflow:hidden}
+.science .kicker {color:#ff7687}
+.science p:not(.kicker) {color:#d9e4f3}
+.science .text-link .icon,.science .text-link:hover {color:#ff8190}
+.helix {position:relative;aspect-ratio:1.5}
+.helix canvas {width:130%;height:150%;position:absolute;top:-25%;left:-15%;mask-image:radial-gradient(ellipse,#000 44%,transparent 74%);touch-action:pan-y}
+@keyframes lift {from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes line-in {from{transform:translateY(115%)}to{transform:none}}
+@keyframes focus-in {from{filter:blur(8px);opacity:0}to{filter:none;opacity:1}}
+@keyframes grow {from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@keyframes draw-icon {from{stroke-dashoffset:290}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:no-preference) {
+  :root {--ease:cubic-bezier(.19,1,.22,1)}
+  html:not(.still) .copy .line>span {animation:line-in .8s var(--ease) backwards}
+  .copy .line:nth-child(2)>span {animation-delay:.105s!important}
+  .copy .kicker,.copy .lead,.copy .actions,.arrive,.product[open] .details,dialog[open] {animation:lift .7s var(--ease) backwards}
+  .copy .lead {animation-delay:.14s}
+  .copy .actions {animation-delay:.21s}
+  .kicker:before {transform-origin:left;animation:grow .85s var(--ease)}
+  .hero-art,.orbit,.slide .photo {animation:focus-in .75s var(--ease)}
+  .area.arrive .therapy-icon path {stroke-dasharray:290;animation:draw-icon 1.25s var(--ease) backwards}
+  .area:nth-child(5n+2) {animation-delay:.05s}
+  .area:nth-child(5n+3) {animation-delay:.1s}
+  .area:nth-child(5n+4) {animation-delay:.15s}
+  .area:nth-child(5n) {animation-delay:.2s}
+  .button .icon,.text-link .icon,.area .icon,.product .icon,.brand img,.twins img,.area .therapy-icon {transition:transform .55s var(--ease)}
+  .button:hover .icon,.text-link:not(.back):hover .icon {transform:translateX(4px)}
+  .utilities .button:hover .icon,.area:hover .icon {transform:translate(3px,-3px)}
+  .area:hover .therapy-icon {transform:scale(1.09) rotate(-6deg)}
+  .brand:hover img {transform:rotate(90deg)}
+  .twins a:hover img {transform:scale(1.045)}
+  .area {background:radial-gradient(180px circle at var(--mx,-300px) var(--my,-300px),#ffe2e8,transparent)}
+  .area:hover {background-color:#fff9fa}
+  .product[open] .details,dialog[open] {animation-duration:.32s}
+  .still *,.still *:before,.still *:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(max-width:760px) {
+  .slider-bar {justify-content:start;gap:12px}
+  .slider-bar .progress {order:1;margin-left:auto}
+  .helix {aspect-ratio:1.75}
+  .helix canvas {height:155%;width:120%;left:-10%}
+  .science .split {gap:24px}
 }

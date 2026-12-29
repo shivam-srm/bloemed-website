@@ -12,6 +12,10 @@ Run `python3 -m http.server 4173 --bind 127.0.0.1` from the repository root and 
 - Styles and interactions live in `assets/bloemed.css` and `assets/bloemed.js`.
 - The molecule mark and generated capsule, lab and nutrition imagery are illustrative. The original founder and product photographs come from the repository.
 
+## Animation
+
+The orbital illustration and double helix are projected in `assets/motion.js`. The hero and footer controls share a motion preference on this device. The illustrations pause outside the viewport and respect the operating system’s reduced motion preference. The artwork is illustrative and does not represent a drug structure.
+
 ## Browser checks
 
 Start the local server above. Run `npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1` and then `CHROME_PATH="$(which google-chrome)" node tests/browser.mjs`, substituting a local Chrome or Chromium path if necessary. The tests intercept form requests and the map. Screenshots are written to `screenshots/`. The branch workflow also checks that generated HTML matches the source.

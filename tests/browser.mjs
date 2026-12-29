@@ -35,7 +35,7 @@ try {
     for (const file of readdirSync('.').filter(name => name.endsWith('.html') && !name.startsWith('preview_') && name !== 'home.html')) {
       await visit(file)
       if (file==='index.html') {
-        await page.waitForTimeout(450)
+        await page.waitForTimeout(1000)
         const contact = el('.utilities .button')
         assert(await contact.evaluate(el => {
           const range = document.createRange()
@@ -44,12 +44,40 @@ try {
         }), 'Header contact label wraps at '+width)
         assert(await el('.hero-art').evaluate(img=>img.naturalWidth>0))
         assert.equal(await el('.copy h1').evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight))),2)
+        const overlay = await el('.orbit').boundingBox()
+        const art = await el('.hero-art').boundingBox()
+        for(const dim of ['x','y','width','height']) assert(Math.abs(overlay[dim]-art[dim]) < 2, 'Orbit alignment at '+width)
         await page.screenshot({path:'screenshots/home-'+width+'.jpg',quality:85})
       }
     }
     console.log('Layouts passed at',width)
     if (![1440,390].includes(width)) { await page.close(); continue }
     await visit('index.html')
+    const capture = selector => el(selector).evaluate(canvas=>canvas.toDataURL())
+    const changed = async selector=>{
+      const before = await capture(selector)
+      await page.waitForTimeout(350)
+      return before !== await capture(selector)
+    }
+    await page.mouse.move(width*.78, width===390?550:350)
+    assert(await changed('.orbit'), 'Orbital motion')
+    await click('.slider-bar .motion-toggle')
+    await page.waitForTimeout(200)
+    assert(!await changed('.orbit'), 'Pause must hold the orbit still')
+    await page.reload()
+    await page.waitForSelector('html.still')
+    await click('.slider-bar .motion-toggle')
+    await el('.helix').scrollIntoViewIfNeeded()
+    await page.waitForTimeout(500)
+    assert(await changed('.helix canvas'), 'Helix animation')
+    assert(!await changed('.orbit'), 'Offscreen animation stops')
+    await page.screenshot({path:'screenshots/science-'+width+'.jpg',quality:85})
+    await page.emulateMedia({ reducedMotion:'reduce' })
+    await page.waitForSelector('html.still')
+    assert(!await changed('.helix canvas'), 'Respect reduced motion')
+    await page.emulateMedia({ reducedMotion:'no-preference' })
+    await page.evaluate(()=>window.scrollTo(0,0))
+    console.log('Canvas, pause, persistence and reduced motion passed at',width)
     await click('[data-slide="1"]')
     assert.match(await el('.slide:visible h1').innerText(),/research/)
     await el('.slide:visible img').evaluate(img=>img.decode())
