@@ -47,8 +47,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   const action=(slug,label,cls='button')=>link(slug,label+icon('arrow'),cls)
   const kicker=label=>`<p class="kicker">${label}</p>`
   const logo=`<a href="index.html" class="brand" aria-label="${name} home">
-    <img src="assets/molecule.svg" alt="" width="46" height="46">
-    <span>Bloe<b>med</b><small>Pharmaceuticals</small></span></a>`
+    <img src="image/IMG-20240508-WA0000.jpg" alt="Bloemed Pharmaceuticals Private Limited" width="1012" height="457"></a>`
   const areas=Object.entries(categories)
   const areasLinks=areas.map(([slug,label])=>link(slug,esc(label))).join('\n')
   const company=link('about','About Bloemed')+link('management','Management')
@@ -63,7 +62,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
     </div>
     <div class="fineprint">${motionButton}<span>© ${name} Private Limited</span>
       <a href="https://www.facebook.com/profile.php?id=61556404896538">Facebook ${icon('up')}</a>
-      <a href="https://www.linkedin.com/in/devshivang">Developed by Shivam Rai</a>
+      <a href="https://www.techwithshivam.in/" target="_blank" rel="noopener noreferrer">Designed by Shivam</a>
     </div>
   </div></footer>`
   function header(slug){
@@ -111,7 +110,7 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
   <title>${headline}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="https://www.bloemed.com/${home?'':slug+'.html'}">
-  <link rel="icon" href="assets/molecule.svg" type="image/svg+xml">
+  <link rel="icon" href="image/IMG-20240508-WA0000.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">

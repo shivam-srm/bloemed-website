@@ -59,9 +59,8 @@ p+.text-link,.intro+.button {margin-top:28px}
 .arrows {gap:10px}
 header {position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid #101e370d}
 .top {height:var(--header);justify-content:space-between;gap:24px}
-.brand {display:inline-flex;align-items:center;gap:7px;color:var(--navy)!important;font-weight:800;line-height:1;font-size:32px;letter-spacing:-.062em}
-.brand b {color:var(--red);font-weight:inherit}
-.brand small {display:block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.19em;margin-top:5px;margin-left:2px}
+.brand {display:inline-flex;flex:none}
+.brand img {display:block;width:160px;height:auto}
 nav ul {display:flex;align-items:center;list-style:none;gap:clamp(21px,2.4vw,42px);padding:0;font-size:15px;font-weight:600}
 nav li {position:relative}
 nav li>a,nav summary {display:flex;align-items:center;gap:6px;padding-block:15px}
@@ -194,9 +193,7 @@ iframe {display:block;width:100%;height:370px;border:0}
 }
 @media (max-width:1199px) {
   :root {--wrap:90%;--gap:14px}
-  .brand {font-size:29px}
-  .brand small {font-size:8px}
-  .brand img {width:40px;height:40px}
+  .top .brand img {width:148px}
   .utilities {gap:12px}
   nav ul {font-size:14px;gap:20px}
   .area {padding:20px}
@@ -230,9 +227,7 @@ iframe {display:block;width:100%;height:370px;border:0}
 }
 @media (max-width:760px) {
   :root {--header:68px;--gap:12px}
-  .brand {font-size:26px;gap:5px}
-  .brand small {font-size:7.3px;margin-top:4px}
-  .brand img {width:36px;height:36px}
+  .top .brand img {width:122px}
   .top {gap:8px}
   .utilities {gap:8px}
   .utilities .button {font-size:13px;min-height:39px;padding:0 15px;gap:6px}
@@ -302,9 +297,7 @@ iframe {display:block;width:100%;height:370px;border:0}
   .therapies .arrows {gap:5px}
 }
 @media (max-width:375px) {
-  .brand {font-size:22px}
-  .brand small {font-size:6px}
-  .brand img {width:30px;height:30px}
+  .top .brand img {width:106px}
   .utilities {gap:2px}
   .top {width:94%;gap:4px}
   .mobile,.search-button {width:34px}
@@ -354,11 +347,10 @@ iframe {display:block;width:100%;height:370px;border:0}
   .area:nth-child(5n+3) {animation-delay:.1s}
   .area:nth-child(5n+4) {animation-delay:.15s}
   .area:nth-child(5n) {animation-delay:.2s}
-  .button .icon,.text-link .icon,.area .icon,.product .icon,.brand img,.twins img,.area .therapy-icon {transition:transform .55s var(--ease)}
+  .button .icon,.text-link .icon,.area .icon,.product .icon,.twins img,.area .therapy-icon {transition:transform .55s var(--ease)}
   .button:hover .icon,.text-link:not(.back):hover .icon {transform:translateX(4px)}
   .utilities .button:hover .icon,.area:hover .icon {transform:translate(3px,-3px)}
   .area:hover .therapy-icon {transform:scale(1.09) rotate(-6deg)}
-  .brand:hover img {transform:rotate(90deg)}
   .twins a:hover img {transform:scale(1.045)}
   .area {background:radial-gradient(180px circle at var(--mx,-300px) var(--my,-300px),#ffe2e8,transparent)}
   .area:hover {background-color:#fff9fa}
