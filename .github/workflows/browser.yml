@@ -30,7 +30,7 @@ jobs:
           path: screenshots/*.jpg
           retention-days: 7
   webkit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6

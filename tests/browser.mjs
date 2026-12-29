@@ -1,10 +1,11 @@
 // Install playwright-core and set CHROME_PATH to a Chrome or Chromium executable.
 import { chromium } from 'playwright-core'
 import { strict as assert } from 'node:assert'
-import { readdirSync, mkdirSync } from 'node:fs'
+import { readFileSync, readdirSync, mkdirSync } from 'node:fs'
 
 const base = process.env.TEST_ORIGIN || 'http://127.0.0.1:4173'
 const browser = await chromium.launch({executablePath: process.env.CHROME_PATH})
+const catalog = JSON.parse(readFileSync('src/catalog.json'))
 const errors = []
 mkdirSync('screenshots', {recursive:true})
 try {
@@ -60,6 +61,19 @@ try {
       assert.equal(pageInfo.description,pageInfo.og)
       assert.equal(pageInfo.card,pageInfo.og)
       assert.equal(new URL(pageInfo.share).pathname,file==='index.html'?'/':'/'+file)
+      const area = file.slice(0,-5)
+      if (width === 390 && (area === 'products' || area in catalog.categories)) {
+        const records = catalog.products.filter(p=>area === 'products' || p.slug === area)
+        assert.deepEqual(await page.locator('.product summary span').allTextContents(), records.map(p=>p.name))
+        const photos = await page.locator('.pack').evaluateAll(links=>links.map(link=>link.getAttribute('href')))
+        assert.deepEqual(photos, records.flatMap(p=>[p.img,p.alternate].filter(Boolean)))
+        for (const name of ['AlkaQuik Syrup','Trextus-CD','Primostar Soft Gel']) {
+          if (!records.some(p=>p.name === name)) continue
+          const row = page.locator('.product').filter({has:page.getByText(name,{exact:true})})
+          assert.equal(await row.locator('ul').count(),0)
+          assert.match(await row.locator('.details p').textContent(),/Contact Bloemed/)
+        }
+      }
       if (file==='index.html') {
         assert(await page.evaluate(()=>window.sawPreloader), 'Preloader on direct entry')
         await el('.preloader').waitFor({state:'detached'})

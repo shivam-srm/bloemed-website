@@ -309,8 +309,8 @@ function buildPages({categories,products},icon,therapyIcon,copy) {
     page(category||'products',title,desc,`<section class="wrap block catalogue">
       ${all?intro(name,title,copy.portfolio):action('products','All products','text-link back')+intro('Therapeutic area',title)}
       <div class="filters">
-        <label class="field">${icon('search')}<input type="search" aria-label="Search by brand or ingredient" placeholder="Brand or ingredient"></label>
-        ${all?`<select aria-label="Therapeutic area"><option value="">All therapeutic areas</option>${areas.map(([slug,label])=>`<option value="${slug}">${esc(label)}</option>`).join('')}</select>`:''}
+        <label class="field">${icon('search')}<input type="search" aria-label="Search by brand or ingredient" placeholder="Brand or ingredient"></label>${all?`
+        <select aria-label="Therapeutic area"><option value="">All therapeutic areas</option>${areas.map(([slug,label])=>`<option value="${slug}">${esc(label)}</option>`).join('')}</select>`:''}
         <button class="plain reset" hidden>Clear filters</button>
       </div>
       <p class="count" role="status">${records.length} ${records.length===1?'entry':'entries'}</p>
