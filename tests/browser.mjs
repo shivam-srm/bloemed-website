@@ -36,6 +36,12 @@ try {
       await visit(file)
       if (file==='index.html') {
         await page.waitForTimeout(450)
+        const contact = el('.utilities .button')
+        assert(await contact.evaluate(el => {
+          const range = document.createRange()
+          range.selectNodeContents(el.firstChild)
+          return range.getClientRects().length===1
+        }), 'Header contact label wraps at '+width)
         assert(await el('.hero-art').evaluate(img=>img.naturalWidth>0))
         assert.equal(await el('.copy h1').evaluate(e=>Math.round(e.clientHeight/parseFloat(getComputedStyle(e).lineHeight))),2)
         await page.screenshot({path:'screenshots/home-'+width+'.jpg',quality:85})
@@ -67,6 +73,7 @@ try {
     await el('.filters select').selectOption('respiratory')
     assert.equal(await page.locator('.product:visible').count(),9)
     await click('.product:visible summary')
+    await el('.product[open] img').evaluate(img=>img.decode())
     await page.screenshot({path:'screenshots/catalogue-'+width+'.jpg',quality:85})
     await click('.product:visible .text-link')
     await page.waitForURL('**/contact.html?product=*')

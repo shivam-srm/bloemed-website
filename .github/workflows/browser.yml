@@ -31,12 +31,12 @@ jobs:
           retention-days: 7
       - name: Export homepage captures for visual review
         run: |
-          for size in 1440 390 768 320 1024; do
+          for size in 1440 390 320; do
             echo "BEGIN-HOME-$size"
             base64 -w 2048 screenshots/home-$size.jpg
             echo "END-HOME-$size"
           done
-          for size in 1440 390; do
+          for size in 1440; do
             echo "BEGIN-CATALOG-$size"
             base64 -w 2048 screenshots/catalogue-$size.jpg
             echo "END-CATALOG-$size"
