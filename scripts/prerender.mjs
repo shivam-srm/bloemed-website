@@ -5,7 +5,7 @@ import { loadEnv } from 'vite'
 const metadata = JSON.parse(await readFile(new URL('../src/routes.json', import.meta.url), 'utf8'))
 const template = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
 const environment = loadEnv('production', process.cwd(), '')
-const origin = new URL(process.env.SITE_URL || environment.SITE_URL || 'https://bloemed-website.vercel.app').origin
+const origin = new URL(process.env.SITE_URL || environment.SITE_URL || 'https://www.bloemed.com').origin
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const urls = []
 
