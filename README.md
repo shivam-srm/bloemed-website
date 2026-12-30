@@ -1,42 +1,73 @@
 # Bloemed Pharmaceuticals
 
-The public site is static HTML, CSS and JavaScript. Serve this folder as the site root. The existing page filenames are preserved. No server-side application or client framework is required.
+The complete portfolio website is built with **React, React Router and Vite**. Its original design, CSS, images, wording, product catalogue and animations are preserved. There is no Express server, MongoDB database or application backend. Node.js is only a development/build tool; production is a folder of static files.
 
-## Preview and edit
+## Run locally
 
-Run `python3 -m http.server 4173 --bind 127.0.0.1` from the repository root and open [the homepage](http://127.0.0.1:4173/). The contact and careers forms point to the existing Formspree project and submit real data outside the browser tests.
+Use Node.js 22.12+ (or 20.19+) and npm.
 
-- The descriptions in `src/copy.json` come from the original HTML at `f7e17ee`. Edit navigation, icons and templates in `src/build.mjs`.
-- Maintain therapy categories and product records in `src/catalog.json`. Each product belongs to a category by slug. An empty `info` array displays a contact prompt. Use `img` for the primary photo and `alternate` for a second view. The primary photo also appears in the search results.
-- Run `node src/build.mjs` with Node 20 or newer and commit the regenerated pages. The generator has no package dependencies.
-- Styles and interactions live in `assets/bloemed.css` and `assets/bloemed.js`.
-- The logo combines a shadow-free wordmark derived from the original JPEG and an animated SVG of the original molecule. The founder portrait and legacy product images come from the original repository. The 32 photos in `assets/products/` come from the supplied Product images archive. The generated capsule, lab and nutrition imagery is illustrative.
+```sh
+npm ci
+npm run dev
+```
 
-## Search and link previews
+Open **http://127.0.0.1:5173**. Both the home page and the existing URLs such as `/about.html`, `/products.html` and `/contact.html` work in development.
 
-The generator writes canonical URLs, Open Graph and X cards, `sitemap.xml` and `robots.txt` for [Bloemed on Vercel](https://bloemed-website.vercel.app/). When changing domains, update the default origin in `src/build.mjs` and run the generator. Set `SITE_URL` for a one-off build at another origin.
+## Build and preview
 
-To refresh the 1200 × 630 social image, start the local preview and install the browser driver as described below, then run `CHROME_PATH="$(which google-chrome)" node src/share-card.mjs`. Commit the new `assets/bloemed-preview.jpg`.
+```sh
+npm run build
+npm run preview
+```
 
-## Animation
+The preview is at **http://127.0.0.1:4173**. Deploy the **dist/** directory to a static host. The build prerenders all 21 React pages, a home redirect, 404 pages, sitemap.xml and robots.txt. Every existing .html URL has a real generated file, with its own title, description, canonical URL and social metadata. React hydrates those pages and handles internal navigation without full reloads. Content remains readable before JavaScript loads.
 
-On direct entry and reload, the preloader draws a heartbeat beneath the animated Bloemed logo while the first images load. It starts fading after at most 1.65 seconds. Internal navigation, history navigation, anchor links and reduced-motion preferences skip it.
+Vercel build/output settings are included in `vercel.json`. Apache's existing compression/cache settings are copied from `public/.htaccess`. No runtime Node.js server is required. Do not serve the repository root as the production website.
 
-The orbital illustration and double helix are projected in `assets/motion.js`. The hero, DNA and footer controls share one motion preference in this browser. The illustrations pause outside the viewport. With Reduce Motion enabled, the logo and illustrations start paused. Tap **Play animations** beside the DNA to enable them on this site and remember that choice on reload. The artwork is illustrative and does not represent a drug structure.
+## Editing
 
-## Browser checks
+- `src/pages/`: home, company, business, catalogue, contact and careers React components.
+- `src/components/`: shared header, footer, navigation, forms, icons and layout sections.
+- `src/copy.json`: existing website wording.
+- `src/catalog.json`: the existing product records and therapeutic categories. Use `img` for the primary pack photo, `alternate` for a second photo and `info` for formulation lines. Empty `info` displays the original contact prompt.
+- `src/routes.json`: per-page titles and descriptions, including all existing page names.
+- `public/assets/bloemed.css`: original stylesheet, unchanged.
+- `public/assets/` and `public/image/`: original artwork, product photographs and portraits. Their public URLs remain `/assets/...` and `/image/...`.
+- `src/lib/motion.js`: original canvas artwork with React lifecycle cleanup for listeners, animation frames and observers.
+- `scripts/prerender.mjs`: build-time React rendering and SEO output.
 
-Start the local server above. Run `npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1` and then `CHROME_PATH="$(which google-chrome)" node tests/browser.mjs`, substituting a local Chrome or Chromium path if necessary. The tests intercept form requests and the map. Screenshots are written to `screenshots/`. The branch workflow also checks that generated HTML matches the source.
+The logo combines the original wordmark and animated SVG molecule. The generated capsule, laboratory and nutrition imagery remains illustrative; the React migration preserved the original artwork and product content. Subsequent catalogue removals and five white-background product-photo edits were requested separately; see docs/product-image-edits.md.
 
-Run `node node_modules/playwright-core/cli.js install --with-deps webkit` and `node tests/iphone.mjs` to check the logo and DNA in WebKit with an iPhone 13 profile. The test compares screenshots before and after tapping the motion control and reloading the page.
+## Forms and configuration
+
+Contact and careers forms retain the existing Formspree endpoint, fields, résumé upload, validation, success/error messages and product-enquiry prefill. Normal form submissions send real data to Formspree. Automated checks intercept all form submissions.
+
+Optionally copy `.env.example` to `.env` to set `SITE_URL` (canonical/sitemap origin) or `VITE_FORMSPREE_URL` (public form endpoint), then rebuild. VITE_ variables are public browser configuration; do not put secrets in them.
+
+## Verification
+
+```sh
+npm run build
+npx playwright install chromium webkit
+npm test
+npm run test:iphone
+```
+
+On Linux CI, use `npx playwright install --with-deps chromium webkit`. The Chromium tests automatically use an installed Windows Chrome when available; `CHROME_PATH` can specify another executable. The iPhone check uses WebKit by default.
+
+Tests cover all pages at 320, 390, 768, 1024 and 1440 pixels, React navigation, deep links, history, search/filter persistence, product photos, both forms, preloader dismissal, carousel, rail, canvas animations, motion preferences, metadata and pages with JavaScript disabled. CI builds the site and runs Chromium and WebKit checks.
+
+The one-time migration comparison is `npm run test:parity`. It requires the ignored `.migration-baseline/` folder containing the original HTML, assets and image folders; it compares every page at mobile and desktop widths. Results/screenshots are in `screenshots/parity/`.
+
+To refresh the social preview image, start the production preview and run `node src/share-card.mjs` with `CHROME_PATH` set if needed. It writes `public/assets/bloemed-preview.jpg`; rebuild afterwards.
 
 ## Content review before release
 
-Confirm product information against approved labels before publishing. Two Trextus-P products appear under both paediatrics and respiratory care. The two Mycobeta-NM Cream rows have been combined. Blofer-XT Syrup and Tablets each show the matching formulation from the original shared list.
+Confirm product information against approved labels before publishing. The two Mycobeta-NM Cream rows have been combined.
 
 These entries direct visitors to contact Bloemed for the formulation. The uploaded packaging supplies the label text for new products and fills some gaps in the older catalog.
 
-- Pantomed-40, Pantomed-DSR and Trexmef-PDS had no formulation in the source. The Best K2-7 image shows only the brand and dosage form.
-- Trexpod 200 included text from another product. Blofer-XT Drop listed tablets. Nurotin Forte and Trextus-DX had missing or unclear units.
+- The uploaded Trexmef-P DS label confirms paracetamol and mefenamic acid suspension in a 60 ml bottle; ingredient strengths are not visible. The Best K2-7 image shows only the brand and dosage form.
+- Trexpod 200 included text from another product. Nurotin Forte had missing or unclear units.
 
 Confirm the Givtra brand spelling and packaging before adding a pack image. Verify the Formspree account can receive file uploads and confirm routing with the intended recipients before launch.

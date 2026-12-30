@@ -1,2 +1,11 @@
 node_modules/
 screenshots/
+dist/
+.prerender/
+.migration-baseline/
+test-results/
+playwright-report/
+.env
+.env.local
+*.log
+.image-work/

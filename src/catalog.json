@@ -93,25 +93,9 @@
     },
     {
       "slug": "bonehealth",
-      "name": "Blocal K2-7",
-      "info": [
-        "Calcium 500 mg",
-        "Vitamin D3 400 IU",
-        "K2-7 55 mcg with Bone Matrix Minerals Magnesium, Zinc, Copper, Boron and Manganese"
-      ]
-    },
-    {
-      "slug": "bonehealth",
       "name": "TREXCORT-T 40 Inj",
       "info": [
         "Triamcinolone acetonide 40 mg Injection"
-      ]
-    },
-    {
-      "slug": "bonehealth",
-      "name": "Zeropore Total",
-      "info": [
-        "Advanced Formula for Osteoporosis and Fracture Management with Cissus Quadrangularis, Calcium, D3 & K2-7"
       ]
     },
     {
@@ -169,7 +153,7 @@
     {
       "slug": "gynaecology",
       "name": "Folyx NV",
-      "img": "assets/products/folyx-nv.jpeg",
+      "img": "assets/products/folyx-nv-white.png",
       "info": [
         "Doxylamine succinate 10 mg + Pyridoxine HCL 10 mg + Folic acid 2.5 mg Tablets",
         "Doxylamine succinate 20 mg + Pyridoxine HCL 20 mg + Folic acid 5 mg Tablets"
@@ -181,7 +165,7 @@
       "info": [
         "Pomegranate 10 mg + Grape Seed Extract 25 mg + Lycopene 6% 8000 mcg + Lutein 8% 2 mg + Beta Carotene (10%) 20 mg + Vit.B1 2 mg + Vit.B2 2.5 mg + Vit.B12 15 mcg+ Vit.B6 3 mg + Folic Acid 1 mg"
       ],
-      "img": "assets/products/lycorose-soft-gel.jpeg"
+      "img": "assets/products/lycorose-soft-gel-white.png"
     },
     {
       "slug": "gynaecology",
@@ -189,7 +173,7 @@
       "info": [
         "Lycopene, lysine, vitamins C, B-complex, A, D and E, and multiminerals with zinc"
       ],
-      "img": "assets/products/mv99-syrup.jpeg"
+      "img": "assets/products/mv99-syrup-white.png"
     },
     {
       "slug": "gynaecology",
@@ -246,7 +230,7 @@
       "info": [
         "Liquid Paraffin 1.25 ml + Milk of Magnesium 3.75 ml + Sodium Picosulphate 3.33 mg/ 5 ml"
       ],
-      "alternate": "assets/products/jolyfeel-plus-2.jpeg"
+      "alternate": "assets/products/jolyfeel-plus-2-white.png"
     },
     {
       "slug": "gastroenterology",
@@ -268,34 +252,10 @@
     },
     {
       "slug": "gastroenterology",
-      "name": "Pantomed-40",
-      "info": []
-    },
-    {
-      "slug": "gastroenterology",
-      "name": "Pantomed-DSR",
-      "info": []
-    },
-    {
-      "slug": "gastroenterology",
       "name": "Panzomed-DSR",
       "img": "assets/products/panzomed-dsr.jpeg",
       "info": [
         "Gastro-resistant pantoprazole and prolonged-release domperidone capsules IP"
-      ]
-    },
-    {
-      "slug": "hematology",
-      "name": "Blofer-XT Syrup",
-      "info": [
-        "Ferrous ascorbate eq. to elemental Iron 30 mg + Folic acid 550 mcg /5 ml Syrup"
-      ]
-    },
-    {
-      "slug": "hematology",
-      "name": "Blofer-XT Tablets",
-      "info": [
-        "Ferrous ascorbate eq. to elemental Iron 100 mg + Folic acid 1.5 mg + Zinc 22.5 mg Tablets"
       ]
     },
     {
@@ -324,21 +284,6 @@
     },
     {
       "slug": "paediatrics",
-      "name": "B-Folyx",
-      "img": "image/MedPics/Bfolyx.png",
-      "info": [
-        "Full Spectrum B-Complex Drops",
-        "Full Spectrum B-Complex Syrup",
-        "Full Spectrum B-Complex Tablets"
-      ]
-    },
-    {
-      "slug": "paediatrics",
-      "name": "Blofer-XT Drop",
-      "info": []
-    },
-    {
-      "slug": "paediatrics",
       "name": "MV99 Drop",
       "img": "assets/products/mv99-drop.jpeg",
       "info": [
@@ -358,20 +303,9 @@
     {
       "slug": "paediatrics",
       "name": "Trexmef-PDS",
-      "info": []
-    },
-    {
-      "slug": "paediatrics",
-      "name": "Trextus-P Drop",
+      "img": "assets/products/trexmef-pds-white.png",
       "info": [
-        "Chlorpheniramine Maleate 1 mg + Phenylepherine 2.5 mg + Paracetamol 125 mg/ ml Drop"
-      ]
-    },
-    {
-      "slug": "paediatrics",
-      "name": "Trextus-P Syrup",
-      "info": [
-        "Chlorpheniramine Maleate 2 mg + Phenylepherine 5 mg + Paracetamol 250 mg/ 5 ml Syrup"
+        "Paracetamol & Mefenamic Acid Suspension (60 ml)"
       ]
     },
     {
@@ -448,16 +382,8 @@
     },
     {
       "slug": "respiratory",
-      "name": "24 FM",
-      "img": "image/MedPics/24FM.png",
-      "info": [
-        "Fexofenadine 120 mg + Montelukast 10 mg Tablets"
-      ]
-    },
-    {
-      "slug": "respiratory",
       "name": "24 FM-BL Tablets",
-      "img": "assets/products/24-fm-bl-tablets.jpeg",
+      "img": "assets/products/24-fm-bl-tablets-white.png",
       "info": [
         "Bilastine and montelukast tablets"
       ]
@@ -494,32 +420,10 @@
     },
     {
       "slug": "respiratory",
-      "name": "Trextus-DX",
-      "img": "image/MedPics/TrextusDX.png",
-      "info": []
-    },
-    {
-      "slug": "respiratory",
       "name": "Trextus-LS",
       "img": "assets/products/trextus-ls.jpeg",
       "info": [
         "Levosalbutamol 1 mg + Ambroxol 30mg + Guiphenesin 50 mg/ 5 ml syrup"
-      ]
-    },
-    {
-      "slug": "respiratory",
-      "name": "Trextus-P Drop",
-      "img": "image/MedPics/TrextusP.png",
-      "info": [
-        "Chlorpheniramine Maleate 1 mg + Phenylepherine 2.5 mg + Paracetamol 125 mg/ ml Drop"
-      ]
-    },
-    {
-      "slug": "respiratory",
-      "name": "Trextus-P Syrup",
-      "img": "image/MedPics/TrextusP.png",
-      "info": [
-        "Chlorpheniramine Maleate 2 mg + Phenylepherine 5 mg + Paracetamol 250 mg/ 5 ml Syrup"
       ]
     },
     {

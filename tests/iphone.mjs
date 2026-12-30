@@ -1,7 +1,9 @@
 import { strict as assert } from 'node:assert'
-import { webkit, chromium, devices } from 'playwright-core'
+import { webkit, chromium, devices } from '@playwright/test'
+import { serve } from './support/static-server.mjs'
 
-const base = process.env.TEST_ORIGIN || 'http://127.0.0.1:4173'
+const server = process.env.TEST_ORIGIN ? null : await serve('dist')
+const base = process.env.TEST_ORIGIN || server.origin
 const chrome = process.env.CHROME_PATH
 const browser = chrome ? await chromium.launch({executablePath:chrome}) : await webkit.launch()
 try {
@@ -50,4 +52,5 @@ try {
   }
 } finally {
   await browser.close()
+  await server?.close()
 }

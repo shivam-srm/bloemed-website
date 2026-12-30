@@ -1,5 +1,5 @@
 // Render a clean 1200 × 630 preview with the site's own logo, artwork and tagline.
-import { chromium } from 'playwright-core'
+import { chromium } from '@playwright/test'
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH})
 try {
   const page = await browser.newPage({viewport:{width:1200,height:630},reducedMotion:'reduce'})
@@ -18,5 +18,5 @@ try {
     .hero-art {width:51%}
   `})
   await page.locator('.hero-art').evaluate(e=>e.decode())
-  await page.screenshot({path:'assets/bloemed-preview.jpg',quality:93})
+  await page.screenshot({path:'public/assets/bloemed-preview.jpg',quality:93})
 } finally { await browser.close() }
