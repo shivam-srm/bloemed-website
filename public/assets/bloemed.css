@@ -79,10 +79,8 @@ header {position:sticky;top:0;z-index:10;background:white;border-bottom:1px soli
   to {stroke-dashoffset:-1}
 }
 @keyframes mark-in {from {opacity:.25;transform:translateY(6px) scale(.96)}}
-@media (prefers-reduced-motion:no-preference) {
-  .preloader:not([hidden],.leaving) ~ main :is(.copy *, .hero-art, .orbit, .arrive) {
-    animation-play-state:paused!important;
-  }
+.preloader:not([hidden],.leaving) ~ main :is(.copy *, .hero-art, .orbit, .arrive) {
+  animation-play-state:paused!important;
 }
 nav ul {display:flex;align-items:center;list-style:none;gap:clamp(21px,2.4vw,42px);padding:0;font-size:15px;font-weight:600}
 nav li {position:relative}
@@ -390,32 +388,30 @@ html.motion-on .brand-bonds {animation:brand-float 3.2s ease-in-out infinite}
 html.motion-on .brand-arm {animation:brand-swing 2.6s ease-in-out infinite}
 html.motion-on .brand-arm:nth-child(2) {animation-delay:-1.3s}
 html.motion-on .brand-core {animation:brand-pulse 2.6s ease-in-out infinite}
-@media (prefers-reduced-motion:no-preference) {
-  .brand-molecule {transition:scale .35s ease}
-  html:not(.still) .brand:is(:hover,:focus-visible) .brand-molecule {scale:1.08}
-  :root {--ease:cubic-bezier(.19,1,.22,1)}
-  html:not(.still) .copy .line>span {animation:line-in .8s var(--ease) backwards}
-  .copy .line:nth-child(2)>span {animation-delay:.105s!important}
-  .copy .kicker,.copy .lead,.copy .actions,.arrive,.product[open] .details,dialog[open] {animation:lift .7s var(--ease) backwards}
-  .copy .lead {animation-delay:.14s}
-  .copy .actions {animation-delay:.21s}
-  .kicker:before {transform-origin:left;animation:grow .85s var(--ease)}
-  .hero-art,.orbit,.slide .photo {animation:focus-in .75s var(--ease)}
-  .area.arrive .therapy-icon path {stroke-dasharray:290;animation:draw-icon 1.25s var(--ease) backwards}
-  .area:nth-child(5n+2) {animation-delay:.05s}
-  .area:nth-child(5n+3) {animation-delay:.1s}
-  .area:nth-child(5n+4) {animation-delay:.15s}
-  .area:nth-child(5n) {animation-delay:.2s}
-  .button .icon,.text-link .icon,.area .icon,.product .icon,.twins img,.area .therapy-icon {transition:transform .55s var(--ease)}
-  .button:hover .icon,.text-link:not(.back):hover .icon {transform:translateX(4px)}
-  .utilities .button:hover .icon,.area:hover .icon {transform:translate(3px,-3px)}
-  .area:hover .therapy-icon {transform:scale(1.09) rotate(-6deg)}
-  .twins a:hover img {transform:scale(1.045)}
-  .area {background:radial-gradient(180px circle at var(--mx,-300px) var(--my,-300px),#ffe2e8,transparent)}
-  .area:hover {background-color:#fff9fa}
-  .product[open] .details,dialog[open] {animation-duration:.32s}
-  .still *,.still *:before,.still *:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+.brand-molecule {transition:scale .35s ease}
+html:not(.still) .brand:is(:hover,:focus-visible) .brand-molecule {scale:1.08}
+:root {--ease:cubic-bezier(.19,1,.22,1)}
+html:not(.still) .copy .line>span {animation:line-in .8s var(--ease) backwards}
+.copy .line:nth-child(2)>span {animation-delay:.105s!important}
+.copy .kicker,.copy .lead,.copy .actions,.arrive,.product[open] .details,dialog[open] {animation:lift .7s var(--ease) backwards}
+.copy .lead {animation-delay:.14s}
+.copy .actions {animation-delay:.21s}
+.kicker:before {transform-origin:left;animation:grow .85s var(--ease)}
+.hero-art,.orbit,.slide .photo {animation:focus-in .75s var(--ease)}
+.area.arrive .therapy-icon path {stroke-dasharray:290;animation:draw-icon 1.25s var(--ease) backwards}
+.area:nth-child(5n+2) {animation-delay:.05s}
+.area:nth-child(5n+3) {animation-delay:.1s}
+.area:nth-child(5n+4) {animation-delay:.15s}
+.area:nth-child(5n) {animation-delay:.2s}
+.button .icon,.text-link .icon,.area .icon,.product .icon,.twins img,.area .therapy-icon {transition:transform .55s var(--ease)}
+.button:hover .icon,.text-link:not(.back):hover .icon {transform:translateX(4px)}
+.utilities .button:hover .icon,.area:hover .icon {transform:translate(3px,-3px)}
+.area:hover .therapy-icon {transform:scale(1.09) rotate(-6deg)}
+.twins a:hover img {transform:scale(1.045)}
+.area {background:radial-gradient(180px circle at var(--mx,-300px) var(--my,-300px),#ffe2e8,transparent)}
+.area:hover {background-color:#fff9fa}
+.product[open] .details,dialog[open] {animation-duration:.32s}
+.still *,.still *:before,.still *:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:760px) {
   .slider-bar {justify-content:start;gap:12px}
   .slider-bar .progress {order:1;margin-left:auto}

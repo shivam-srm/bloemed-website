@@ -38,15 +38,15 @@ try {
       console.log(reducedMotion, label, 'verified logo and DNA')
     }
     await page.goto(base + '/#science')
-    await verify(reducedMotion !== 'reduce')
-    if (reducedMotion === 'reduce') {
-      await control.tap()
-      await verify(true)
-    }
+    await verify(true)
     await page.reload()
     await verify(true)
     await control.tap()
     await verify(false)
+    await page.reload()
+    await verify(false)
+    await control.tap()
+    await verify(true)
     assert.deepEqual(errors, [])
     await page.close()
   }

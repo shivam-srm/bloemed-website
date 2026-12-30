@@ -12,7 +12,6 @@ export function initializeMotion() {
     cancelAnimationFrame(frame)
     disposers.forEach(dispose => dispose())
   }
-  const media = matchMedia('(prefers-reduced-motion: reduce)')
   const root = document.documentElement
   const toggles = document.querySelectorAll('.motion-toggle')
   const scenes = []
@@ -31,7 +30,6 @@ export function initializeMotion() {
     })
     schedule()
   }
-  // A normal Play click must not override a later change to Reduce Motion.
   let choice
   function remember(value) {
     choice = value
@@ -39,21 +37,12 @@ export function initializeMotion() {
   }
   function preference() {
     try { choice = localStorage.getItem('bloemed-motion') } catch {}
-    updateMotion(media.matches ? choice === 'allow-reduced' : choice !== 'off')
+    updateMotion(choice !== 'off')
   }
   toggles.forEach(button => listen(button,'click', () => {
-    remember(enabled ? 'off' : media.matches ? 'allow-reduced' : 'on')
+    remember(enabled ? 'off' : 'on')
     updateMotion(!enabled)
   }))
-  function systemChanged() {
-    if (choice === 'allow-reduced') remember('on')
-    preference()
-  }
-  if (media.addEventListener) listen(media, 'change', systemChanged)
-  else {
-    media.addListener(systemChanged)
-    disposers.push(() => media.removeListener(systemChanged))
-  }
   listen(window,'storage',event=>{
     if (event.key === 'bloemed-motion') preference()
   })

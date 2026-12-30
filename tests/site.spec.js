@@ -133,6 +133,7 @@ test('contact and career forms validate, preserve errors and submit to the exist
 
 test('carousel, rail, motion preference and canvas cleanup across React navigation', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
   await page.goto('/')
@@ -158,10 +159,7 @@ test('carousel, rail, motion preference and canvas cleanup across React navigati
   await page.waitForTimeout(300)
   expect(await changed('.helix canvas')).toBe(true)
   expect(await changed('.orbit')).toBe(false)
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(page.locator('html')).toHaveClass(/still/)
-  expect(await changed('.helix canvas')).toBe(false)
-  await page.locator('.helix .motion-toggle').click()
+  await expect(page.locator('html')).toHaveClass(/motion-on/)
   expect(await changed('.helix canvas')).toBe(true)
   // Returning to home must not accumulate observers, media listeners or click handlers.
   for (let i = 0; i < 3; i++) {
