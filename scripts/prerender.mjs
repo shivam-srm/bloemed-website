@@ -5,7 +5,9 @@ import { loadEnv } from 'vite'
 const metadata = JSON.parse(await readFile(new URL('../src/routes.json', import.meta.url), 'utf8'))
 const template = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
 const environment = loadEnv('production', process.cwd(), '')
-const origin = new URL(process.env.SITE_URL || environment.SITE_URL || 'https://www.bloemed.com').origin
+// Use the public production domain so social crawlers can fetch the logo card.
+const vercelHost = environment.VERCEL_PROJECT_PRODUCTION_URL || environment.VERCEL_URL
+const origin = new URL(environment.SITE_URL || (vercelHost && `https://${vercelHost}`) || 'https://bloemed-website.vercel.app').origin
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const urls = []
 
@@ -39,7 +41,9 @@ for (const [slug, page] of Object.entries(metadata)) {
   else urls.push(canonical)
 }
 
-await writeFile(new URL('../dist/home.html', import.meta.url), '<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=index.html"><title>Bloemed Pharmaceuticals</title><a href="index.html">Visit Bloemed Pharmaceuticals</a></html>\n')
+// Keep the home alias shareable for crawlers that do not follow meta refreshes.
+const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')
+await writeFile(new URL('../dist/home.html', import.meta.url), home.replace('</head>', '  <meta http-equiv="refresh" content="0;url=index.html">\n</head>'))
 await writeFile(new URL('../dist/sitemap.xml', import.meta.url), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => `  <url><loc>${escape(url)}</loc></url>`).join('\n') + '\n</urlset>\n')
 await writeFile(new URL('../dist/robots.txt', import.meta.url), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`)
 console.log(`Prerendered ${urls.length} React pages, home redirect and 404 pages.`)

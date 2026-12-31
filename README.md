@@ -42,7 +42,9 @@ The logo combines the original wordmark and animated SVG molecule. The generated
 
 Contact and careers forms retain the existing Formspree endpoint, fields, résumé upload, validation, success/error messages and product-enquiry prefill. Normal form submissions send real data to Formspree. Automated checks intercept all form submissions.
 
-Optionally copy `.env.example` to `.env` to set `SITE_URL` (canonical/sitemap origin) or `VITE_FORMSPREE_URL` (public form endpoint), then rebuild. VITE_ variables are public browser configuration; do not put secrets in them.
+Optionally copy `.env.example` to `.env` to set `SITE_URL` (canonical, sitemap and social preview origin) or `VITE_FORMSPREE_URL` (public form endpoint), then rebuild. VITE_ variables are public browser configuration; do not put secrets in them.
+
+Shared links include the page description and the Bloemed logo card at `/assets/bloemed-preview.jpg`. These tags are written into every page's HTML, including the home redirect, so preview crawlers do not need JavaScript. The build uses `SITE_URL` when set; otherwise it uses Vercel's production domain (`VERCEL_PROJECT_PRODUCTION_URL`), then its deployment domain (`VERCEL_URL`), then `https://bloemed-website.vercel.app`. Vercel documents these [system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_project_production_url). Set `SITE_URL` when deploying to another public domain. Deploy the rebuilt `dist/` directory for changes to take effect; sharing services may retain an older cached preview.
 
 ## Verification
 

@@ -5,6 +5,8 @@ const metadata = JSON.parse(readFileSync('src/routes.json', 'utf8'))
 const catalog = JSON.parse(readFileSync('src/catalog.json', 'utf8'))
 const routes = Object.keys(metadata).filter(slug => slug !== '404')
 const widths = [320, 390, 768, 1024, 1440]
+const builtHome = readFileSync('dist/index.html', 'utf8')
+const siteOrigin = new URL(builtHome.match(/<link rel="canonical" href="([^"]+)"/)[1]).origin
 
 test.beforeEach(async ({ page }) => {
   // No real form submissions or map network calls during verification.
@@ -181,21 +183,32 @@ test('prerendered HTML preserves every page without JavaScript', async ({ browse
     await page.goto(`http://127.0.0.1:4173/${slug}.html`)
     await expect(page.locator('main h1').first()).toBeVisible()
     await expect(page).toHaveTitle(metadata[slug].title)
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://www.bloemed.com/${slug === 'index' ? '' : `${slug}.html`}`)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `${siteOrigin}/${slug === 'index' ? '' : `${slug}.html`}`)
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', metadata[slug].title)
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', metadata[slug].description)
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://www.bloemed.com/assets/bloemed-preview.jpg')
-    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', 'https://www.bloemed.com/assets/bloemed-preview.jpg')
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${siteOrigin}/assets/bloemed-preview.jpg`)
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', `${siteOrigin}/assets/bloemed-preview.jpg`)
     await expect(page.locator('.preloader')).not.toBeVisible()
   }
-  await context.close()
   const previewImage = await request.get('/assets/bloemed-preview.jpg')
   expect(previewImage.ok()).toBe(true)
   expect(previewImage.headers()['content-type']).toContain('image/jpeg')
+  expect(await page.evaluate(async () => {
+    const image = new Image()
+    image.src = '/assets/bloemed-preview.jpg'
+    await image.decode()
+    return [image.naturalWidth, image.naturalHeight]
+  })).toEqual([1200, 630])
+  const homeResponse = await request.get('/home.html')
+  const homeHtml = await homeResponse.text()
+  expect(homeResponse.ok()).toBe(true)
+  expect(homeHtml).toContain(`<meta property="og:description" content="${metadata.index.description}">`)
+  expect(homeHtml).toContain(`<meta property="og:image" content="${siteOrigin}/assets/bloemed-preview.jpg">`)
   const sitemap = await request.get('/sitemap.xml')
   const xml = await sitemap.text()
   expect((xml.match(/<url>/g) || []).length).toBe(21)
   expect(xml).not.toContain('/404.html')
+  await context.close()
 })
 
 test('home redirect and not-found page', async ({ page }) => {
